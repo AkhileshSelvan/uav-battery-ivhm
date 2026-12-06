@@ -1,0 +1,2010 @@
+{
+  "dataset": {
+    "eoc_files": 240,
+    "pulse_files": 228,
+    "eoc_rows": 1286612,
+    "pulse_rows": 2475563,
+    "cell_count": 180,
+    "rows": 307875,
+    "train_rows": 253993,
+    "test_rows": 53882,
+    "train_cells": [
+      "P017_1_S01_C08",
+      "P017_2_S04_C07",
+      "P017_3_S05_C05",
+      "P018_1_S01_C06",
+      "P018_2_S02_C06",
+      "P018_3_S04_C05",
+      "P019_1_S01_C04",
+      "P019_2_S02_C04",
+      "P019_3_S05_C02",
+      "P020_2_S02_C00",
+      "P020_3_S03_C00",
+      "P021_1_S02_C08",
+      "P021_2_S03_C08",
+      "P021_3_S04_C08",
+      "P022_3_S05_C04",
+      "P023_3_S05_C03",
+      "P024_1_S01_C01",
+      "P024_2_S04_C00",
+      "P024_3_S05_C00",
+      "P025_2_S02_C09",
+      "P025_3_S03_C09",
+      "P026_1_S01_C07",
+      "P026_2_S02_C07",
+      "P027_2_S02_C05",
+      "P027_3_S03_C05",
+      "P028_1_S02_C01",
+      "P028_2_S03_C01",
+      "P028_3_S04_C01",
+      "P029_1_S06_C08",
+      "P029_2_S08_C07",
+      "P029_3_S09_C07",
+      "P030_1_S06_C06",
+      "P030_2_S08_C05",
+      "P030_3_S09_C05",
+      "P031_2_S07_C04",
+      "P031_3_S09_C03",
+      "P032_2_S07_C00",
+      "P032_3_S08_C00",
+      "P033_1_S07_C08",
+      "P033_2_S08_C08",
+      "P033_3_S09_C08",
+      "P034_2_S08_C06",
+      "P034_3_S09_C06",
+      "P035_1_S08_C04",
+      "P036_1_S05_C09",
+      "P036_2_S09_C00",
+      "P036_3_S10_C00",
+      "P037_2_S06_C09",
+      "P037_3_S10_C04",
+      "P038_1_S06_C07",
+      "P038_2_S07_C07",
+      "P038_3_S10_C03",
+      "P039_2_S06_C05",
+      "P040_2_S07_C01",
+      "P040_3_S08_C01",
+      "P041_1_S11_C08",
+      "P041_2_S13_C07",
+      "P041_3_S14_C07",
+      "P042_1_S11_C06",
+      "P042_2_S13_C05",
+      "P042_3_S14_C05",
+      "P043_2_S12_C04",
+      "P043_3_S14_C03",
+      "P044_1_S11_C00",
+      "P044_2_S12_C00",
+      "P044_3_S13_C00",
+      "P045_1_S12_C08",
+      "P045_2_S13_C08",
+      "P045_3_S14_C08",
+      "P046_1_S12_C06",
+      "P046_2_S13_C06",
+      "P046_3_S14_C06",
+      "P047_1_S13_C04",
+      "P047_2_S14_C04",
+      "P047_3_S15_C01",
+      "P048_2_S14_C00",
+      "P048_3_S15_C00",
+      "P049_3_S15_C02",
+      "P050_1_S10_C09",
+      "P050_2_S11_C07",
+      "P050_3_S12_C07",
+      "P051_1_S10_C08",
+      "P051_2_S11_C05",
+      "P051_3_S12_C05",
+      "P052_1_S11_C01",
+      "P052_2_S12_C01",
+      "P052_3_S13_C01",
+      "P053_1_S15_C08",
+      "P053_3_S19_C07",
+      "P054_1_S16_C06",
+      "P054_2_S17_C06",
+      "P055_1_S15_C05",
+      "P055_2_S16_C04",
+      "P055_3_S17_C04",
+      "P056_1_S16_C00",
+      "P056_3_S18_C00",
+      "P057_2_S18_C08",
+      "P057_3_S19_C08",
+      "P058_1_S15_C07",
+      "P058_2_S18_C06",
+      "P059_2_S18_C04",
+      "P059_3_S19_C04",
+      "P060_1_S15_C03",
+      "P060_2_S16_C01",
+      "P060_3_S19_C00",
+      "P061_1_S16_C09",
+      "P061_2_S17_C09",
+      "P061_3_S18_C09",
+      "P062_1_S16_C07",
+      "P062_2_S17_C07",
+      "P062_3_S18_C07",
+      "P063_1_S16_C05",
+      "P063_2_S17_C05",
+      "P064_1_S17_C01",
+      "P065_1_S01_C03",
+      "P065_3_S04_C02",
+      "P066_1_S02_C03",
+      "P066_3_S04_C03",
+      "P067_1_S01_C02",
+      "P067_2_S02_C02",
+      "P067_3_S05_C01",
+      "P068_2_S07_C03",
+      "P068_3_S08_C03",
+      "P069_1_S08_C02",
+      "P069_2_S09_C02",
+      "P069_3_S10_C01",
+      "P070_2_S07_C02",
+      "P070_3_S09_C01",
+      "P071_1_S11_C03",
+      "P071_2_S12_C03",
+      "P071_3_S13_C03",
+      "P072_1_S10_C07",
+      "P072_2_S13_C02",
+      "P072_3_S14_C02",
+      "P073_1_S11_C02",
+      "P073_2_S12_C02",
+      "P073_3_S14_C01",
+      "P074_1_S17_C03",
+      "P075_1_S16_C03",
+      "P075_2_S18_C02",
+      "P075_3_S19_C02",
+      "P076_1_S15_C04",
+      "P076_2_S16_C02",
+      "P076_3_S17_C02"
+    ],
+    "test_cells": [
+      "P020_1_S01_C00",
+      "P022_1_S03_C06",
+      "P022_2_S04_C06",
+      "P023_1_S03_C04",
+      "P023_2_S04_C04",
+      "P025_1_S01_C09",
+      "P026_3_S03_C07",
+      "P027_1_S01_C05",
+      "P031_1_S06_C04",
+      "P032_1_S06_C00",
+      "P034_1_S07_C06",
+      "P035_2_S09_C04",
+      "P035_3_S10_C02",
+      "P037_1_S05_C11",
+      "P039_1_S05_C10",
+      "P039_3_S07_C05",
+      "P040_1_S06_C01",
+      "P043_1_S11_C04",
+      "P048_1_S10_C06",
+      "P049_1_S10_C10",
+      "P049_2_S11_C09",
+      "P053_2_S16_C08",
+      "P054_3_S19_C05",
+      "P056_2_S17_C00",
+      "P057_1_S17_C08",
+      "P058_3_S19_C06",
+      "P059_1_S15_C06",
+      "P063_3_S18_C05",
+      "P064_2_S18_C01",
+      "P064_3_S19_C01",
+      "P065_2_S03_C02",
+      "P066_2_S03_C03",
+      "P068_1_S06_C03",
+      "P070_1_S06_C02",
+      "P074_2_S18_C03",
+      "P074_3_S19_C03"
+    ],
+    "split_seed": 42,
+    "split_method": "GroupShuffleSplit",
+    "right_censored_cells": [
+      "P035_1_S08_C04",
+      "P045_1_S12_C08",
+      "P045_2_S13_C08",
+      "P048_2_S14_C00",
+      "P049_1_S10_C10",
+      "P049_2_S11_C09",
+      "P049_3_S15_C02",
+      "P050_1_S10_C09",
+      "P050_2_S11_C07",
+      "P050_3_S12_C07",
+      "P071_3_S13_C03"
+    ],
+    "rul_train_rows": 228621,
+    "rul_test_rows": 47483
+  },
+  "model_comparison": [
+    {
+      "model": "LightGBM",
+      "soh_pct": {
+        "rmse": 2.750665061709453,
+        "mae": 1.6488733277282792,
+        "r2": 0.9194114748665547
+      },
+      "rul_cycles": {
+        "rmse": 452.7300477696339,
+        "mae": 193.64024787013426,
+        "r2": 0.7642796587260918
+      }
+    },
+    {
+      "model": "RandomForest",
+      "soh_pct": {
+        "rmse": 2.624247815674146,
+        "mae": 1.352587742733758,
+        "r2": 0.926648757606462
+      },
+      "rul_cycles": {
+        "rmse": 786.285873805187,
+        "mae": 274.2672339204888,
+        "r2": 0.28898400857495943
+      }
+    },
+    {
+      "model": "GRU",
+      "soh_pct": {
+        "rmse": 3.1566594035501487,
+        "mae": 1.7684084152139428,
+        "r2": 0.8938663169384893
+      },
+      "rul_cycles": {
+        "rmse": 380.5827541960633,
+        "mae": 253.0466336474308,
+        "r2": 0.8334223882401053
+      }
+    }
+  ],
+  "global_shap_importance": [
+    {
+      "feature": "r_ref_1s_mOhm",
+      "label": "1 s pulse resistance (m\u03a9)",
+      "mean_abs_shap": 451.19364880312366
+    },
+    {
+      "feature": "discharge_voltage_drop_v",
+      "label": "Latest discharge open-circuit voltage drop (V)",
+      "mean_abs_shap": 338.9020331599549
+    },
+    {
+      "feature": "discharge_drop_delta_v",
+      "label": "Discharge voltage drop change from baseline (V)",
+      "mean_abs_shap": 195.79397072227596
+    },
+    {
+      "feature": "r_ref_10ms_mOhm",
+      "label": "10 ms pulse resistance (m\u03a9)",
+      "mean_abs_shap": 176.88590997732396
+    },
+    {
+      "feature": "voltage_v",
+      "label": "End-of-charge open-circuit voltage (V)",
+      "mean_abs_shap": 142.2011078990895
+    },
+    {
+      "feature": "age_chg_rate",
+      "label": "Charge rate (C)",
+      "mean_abs_shap": 101.1994781436583
+    },
+    {
+      "feature": "initial_temp_c",
+      "label": "Initial mean charge temperature (\u00b0C)",
+      "mean_abs_shap": 97.74821380377352
+    },
+    {
+      "feature": "voltage_delta_v",
+      "label": "End-of-charge voltage change from baseline (V)",
+      "mean_abs_shap": 62.58186499960616
+    },
+    {
+      "feature": "initial_voltage_v",
+      "label": "Initial end-of-charge voltage (V)",
+      "mean_abs_shap": 53.730163417551346
+    },
+    {
+      "feature": "cumulative_thermal_stress",
+      "label": "Temperature and C-rate weighted operating cycles",
+      "mean_abs_shap": 45.30767882571147
+    },
+    {
+      "feature": "age_days",
+      "label": "Elapsed operating time (days)",
+      "mean_abs_shap": 38.921408440516466
+    },
+    {
+      "feature": "resistance_growth_pct",
+      "label": "1 s resistance growth (%)",
+      "mean_abs_shap": 24.621227473022735
+    },
+    {
+      "feature": "r0_mohm",
+      "label": "Initial 1 s pulse resistance (m\u03a9)",
+      "mean_abs_shap": 23.185944927887917
+    },
+    {
+      "feature": "temp_c",
+      "label": "End-of-charge cell temperature (\u00b0C)",
+      "mean_abs_shap": 21.99878323490945
+    },
+    {
+      "feature": "cycle",
+      "label": "Operating cycles",
+      "mean_abs_shap": 13.445604196931171
+    },
+    {
+      "feature": "cumulative_rate_cycles",
+      "label": "C-rate weighted operating cycles",
+      "mean_abs_shap": 11.187888840528025
+    },
+    {
+      "feature": "resistance_delta_mohm",
+      "label": "1 s resistance increase (m\u03a9)",
+      "mean_abs_shap": 5.974109899023398
+    },
+    {
+      "feature": "discharge_drop_slope_50",
+      "label": "Discharge voltage drop change per 50 cycles (V)",
+      "mean_abs_shap": 3.827957246487106
+    },
+    {
+      "feature": "t_avg_degC",
+      "label": "Reference pulse temperature (\u00b0C)",
+      "mean_abs_shap": 2.7685974598177996
+    },
+    {
+      "feature": "age_dischg_rate",
+      "label": "Discharge rate (C)",
+      "mean_abs_shap": 2.1671010087548623
+    },
+    {
+      "feature": "temperature_delta_c",
+      "label": "Mean charge temperature change from baseline (\u00b0C)",
+      "mean_abs_shap": 2.05133538688167
+    },
+    {
+      "feature": "temperature_slope_50",
+      "label": "Mean charge temperature change per 50 cycles (\u00b0C)",
+      "mean_abs_shap": 0.3460992498609307
+    },
+    {
+      "feature": "resistance_slope_50",
+      "label": "1 s resistance change per 50 cycles (m\u03a9)",
+      "mean_abs_shap": 0.0888009559576249
+    },
+    {
+      "feature": "profile_cycling",
+      "label": "Dynamic load profile (0/1)",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "resistance_ratio",
+      "label": "1 s resistance / initial resistance",
+      "mean_abs_shap": 0.0
+    }
+  ],
+  "global_shap_target": "rul_cycles",
+  "global_shap_by_target": {
+    "soh_pct": [
+      {
+        "feature": "r_ref_10ms_mOhm",
+        "label": "10 ms pulse resistance (m\u03a9)",
+        "mean_abs_shap": 3.8502608415015533
+      },
+      {
+        "feature": "resistance_delta_mohm",
+        "label": "1 s resistance increase (m\u03a9)",
+        "mean_abs_shap": 1.7405113764815043
+      },
+      {
+        "feature": "voltage_delta_v",
+        "label": "End-of-charge voltage change from baseline (V)",
+        "mean_abs_shap": 1.0935885255701308
+      },
+      {
+        "feature": "resistance_growth_pct",
+        "label": "1 s resistance growth (%)",
+        "mean_abs_shap": 1.006708833446719
+      },
+      {
+        "feature": "r_ref_1s_mOhm",
+        "label": "1 s pulse resistance (m\u03a9)",
+        "mean_abs_shap": 0.8721132599613624
+      },
+      {
+        "feature": "age_chg_rate",
+        "label": "Charge rate (C)",
+        "mean_abs_shap": 0.7968118037415729
+      },
+      {
+        "feature": "voltage_v",
+        "label": "End-of-charge open-circuit voltage (V)",
+        "mean_abs_shap": 0.7882972160009736
+      },
+      {
+        "feature": "discharge_drop_delta_v",
+        "label": "Discharge voltage drop change from baseline (V)",
+        "mean_abs_shap": 0.7760967974566219
+      },
+      {
+        "feature": "age_days",
+        "label": "Elapsed operating time (days)",
+        "mean_abs_shap": 0.4588470268434375
+      },
+      {
+        "feature": "discharge_voltage_drop_v",
+        "label": "Latest discharge open-circuit voltage drop (V)",
+        "mean_abs_shap": 0.3676140575351019
+      },
+      {
+        "feature": "discharge_drop_slope_50",
+        "label": "Discharge voltage drop change per 50 cycles (V)",
+        "mean_abs_shap": 0.2903235167655536
+      },
+      {
+        "feature": "initial_temp_c",
+        "label": "Initial mean charge temperature (\u00b0C)",
+        "mean_abs_shap": 0.25641266488962866
+      },
+      {
+        "feature": "cumulative_thermal_stress",
+        "label": "Temperature and C-rate weighted operating cycles",
+        "mean_abs_shap": 0.20331482852869293
+      },
+      {
+        "feature": "resistance_ratio",
+        "label": "1 s resistance / initial resistance",
+        "mean_abs_shap": 0.18498871551476112
+      },
+      {
+        "feature": "cumulative_rate_cycles",
+        "label": "C-rate weighted operating cycles",
+        "mean_abs_shap": 0.18171720652233217
+      },
+      {
+        "feature": "initial_voltage_v",
+        "label": "Initial end-of-charge voltage (V)",
+        "mean_abs_shap": 0.07892715364117243
+      },
+      {
+        "feature": "cycle",
+        "label": "Operating cycles",
+        "mean_abs_shap": 0.07414144571949559
+      },
+      {
+        "feature": "temp_c",
+        "label": "End-of-charge cell temperature (\u00b0C)",
+        "mean_abs_shap": 0.054993017357272564
+      },
+      {
+        "feature": "temperature_delta_c",
+        "label": "Mean charge temperature change from baseline (\u00b0C)",
+        "mean_abs_shap": 0.022108920261652412
+      },
+      {
+        "feature": "t_avg_degC",
+        "label": "Reference pulse temperature (\u00b0C)",
+        "mean_abs_shap": 0.019602754217090353
+      },
+      {
+        "feature": "r0_mohm",
+        "label": "Initial 1 s pulse resistance (m\u03a9)",
+        "mean_abs_shap": 0.015403964711524692
+      },
+      {
+        "feature": "age_dischg_rate",
+        "label": "Discharge rate (C)",
+        "mean_abs_shap": 0.01397212837291018
+      },
+      {
+        "feature": "resistance_slope_50",
+        "label": "1 s resistance change per 50 cycles (m\u03a9)",
+        "mean_abs_shap": 0.0020665262948314023
+      },
+      {
+        "feature": "profile_cycling",
+        "label": "Dynamic load profile (0/1)",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "temperature_slope_50",
+        "label": "Mean charge temperature change per 50 cycles (\u00b0C)",
+        "mean_abs_shap": 0.0
+      }
+    ],
+    "rul_cycles": [
+      {
+        "feature": "r_ref_1s_mOhm",
+        "label": "1 s pulse resistance (m\u03a9)",
+        "mean_abs_shap": 451.19364880312366
+      },
+      {
+        "feature": "discharge_voltage_drop_v",
+        "label": "Latest discharge open-circuit voltage drop (V)",
+        "mean_abs_shap": 338.9020331599549
+      },
+      {
+        "feature": "discharge_drop_delta_v",
+        "label": "Discharge voltage drop change from baseline (V)",
+        "mean_abs_shap": 195.79397072227596
+      },
+      {
+        "feature": "r_ref_10ms_mOhm",
+        "label": "10 ms pulse resistance (m\u03a9)",
+        "mean_abs_shap": 176.88590997732396
+      },
+      {
+        "feature": "voltage_v",
+        "label": "End-of-charge open-circuit voltage (V)",
+        "mean_abs_shap": 142.2011078990895
+      },
+      {
+        "feature": "age_chg_rate",
+        "label": "Charge rate (C)",
+        "mean_abs_shap": 101.1994781436583
+      },
+      {
+        "feature": "initial_temp_c",
+        "label": "Initial mean charge temperature (\u00b0C)",
+        "mean_abs_shap": 97.74821380377352
+      },
+      {
+        "feature": "voltage_delta_v",
+        "label": "End-of-charge voltage change from baseline (V)",
+        "mean_abs_shap": 62.58186499960616
+      },
+      {
+        "feature": "initial_voltage_v",
+        "label": "Initial end-of-charge voltage (V)",
+        "mean_abs_shap": 53.730163417551346
+      },
+      {
+        "feature": "cumulative_thermal_stress",
+        "label": "Temperature and C-rate weighted operating cycles",
+        "mean_abs_shap": 45.30767882571147
+      },
+      {
+        "feature": "age_days",
+        "label": "Elapsed operating time (days)",
+        "mean_abs_shap": 38.921408440516466
+      },
+      {
+        "feature": "resistance_growth_pct",
+        "label": "1 s resistance growth (%)",
+        "mean_abs_shap": 24.621227473022735
+      },
+      {
+        "feature": "r0_mohm",
+        "label": "Initial 1 s pulse resistance (m\u03a9)",
+        "mean_abs_shap": 23.185944927887917
+      },
+      {
+        "feature": "temp_c",
+        "label": "End-of-charge cell temperature (\u00b0C)",
+        "mean_abs_shap": 21.99878323490945
+      },
+      {
+        "feature": "cycle",
+        "label": "Operating cycles",
+        "mean_abs_shap": 13.445604196931171
+      },
+      {
+        "feature": "cumulative_rate_cycles",
+        "label": "C-rate weighted operating cycles",
+        "mean_abs_shap": 11.187888840528025
+      },
+      {
+        "feature": "resistance_delta_mohm",
+        "label": "1 s resistance increase (m\u03a9)",
+        "mean_abs_shap": 5.974109899023398
+      },
+      {
+        "feature": "discharge_drop_slope_50",
+        "label": "Discharge voltage drop change per 50 cycles (V)",
+        "mean_abs_shap": 3.827957246487106
+      },
+      {
+        "feature": "t_avg_degC",
+        "label": "Reference pulse temperature (\u00b0C)",
+        "mean_abs_shap": 2.7685974598177996
+      },
+      {
+        "feature": "age_dischg_rate",
+        "label": "Discharge rate (C)",
+        "mean_abs_shap": 2.1671010087548623
+      },
+      {
+        "feature": "temperature_delta_c",
+        "label": "Mean charge temperature change from baseline (\u00b0C)",
+        "mean_abs_shap": 2.05133538688167
+      },
+      {
+        "feature": "temperature_slope_50",
+        "label": "Mean charge temperature change per 50 cycles (\u00b0C)",
+        "mean_abs_shap": 0.3460992498609307
+      },
+      {
+        "feature": "resistance_slope_50",
+        "label": "1 s resistance change per 50 cycles (m\u03a9)",
+        "mean_abs_shap": 0.0888009559576249
+      },
+      {
+        "feature": "profile_cycling",
+        "label": "Dynamic load profile (0/1)",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "resistance_ratio",
+        "label": "1 s resistance / initial resistance",
+        "mean_abs_shap": 0.0
+      }
+    ]
+  },
+  "shap_rows": 53882,
+  "actual_vs_predicted": [
+    {
+      "cell_id": "P020_1_S01_C00",
+      "points": [
+        {
+          "cycle": 0.0,
+          "actual_soh_pct": 100.0,
+          "actual_rul_cycles": 48.0,
+          "predicted_soh_pct": 97.9336862513644,
+          "predicted_rul_cycles": 180.64973509064
+        },
+        {
+          "cycle": 1.0,
+          "actual_soh_pct": 100.0,
+          "actual_rul_cycles": 47.0,
+          "predicted_soh_pct": 97.9336862513644,
+          "predicted_rul_cycles": 35.11203220374764
+        },
+        {
+          "cycle": 2.0,
+          "actual_soh_pct": 100.0,
+          "actual_rul_cycles": 46.0,
+          "predicted_soh_pct": 97.9336862513644,
+          "predicted_rul_cycles": 35.08318823157644
+        },
+        {
+          "cycle": 3.0,
+          "actual_soh_pct": 100.0,
+          "actual_rul_cycles": 45.0,
+          "predicted_soh_pct": 97.9336862513644,
+          "predicted_rul_cycles": 35.99984943088834
+        },
+        {
+          "cycle": 4.0,
+          "actual_soh_pct": 100.0,
+          "actual_rul_cycles": 44.0,
+          "predicted_soh_pct": 97.9336862513644,
+          "predicted_rul_cycles": 37.61998487132373
+        },
+        {
+          "cycle": 5.0,
+          "actual_soh_pct": 100.0,
+          "actual_rul_cycles": 43.0,
+          "predicted_soh_pct": 97.9336862513644,
+          "predicted_rul_cycles": 37.61998487132373
+        },
+        {
+          "cycle": 6.0,
+          "actual_soh_pct": 100.0,
+          "actual_rul_cycles": 42.0,
+          "predicted_soh_pct": 97.9336862513644,
+          "predicted_rul_cycles": 37.61998487132373
+        },
+        {
+          "cycle": 7.0,
+          "actual_soh_pct": 100.0,
+          "actual_rul_cycles": 41.0,
+          "predicted_soh_pct": 97.9336862513644,
+          "predicted_rul_cycles": 37.61998487132373
+        },
+        {
+          "cycle": 8.0,
+          "actual_soh_pct": 99.84441648330863,
+          "actual_rul_cycles": 40.0,
+          "predicted_soh_pct": 97.9336862513644,
+          "predicted_rul_cycles": 37.61998487132373
+        },
+        {
+          "cycle": 9.0,
+          "actual_soh_pct": 99.50330847745772,
+          "actual_rul_cycles": 39.0,
+          "predicted_soh_pct": 97.9336862513644,
+          "predicted_rul_cycles": 37.61998487132373
+        },
+        {
+          "cycle": 10.0,
+          "actual_soh_pct": 99.03809148938811,
+          "actual_rul_cycles": 38.0,
+          "predicted_soh_pct": 97.84329265519878,
+          "predicted_rul_cycles": 46.42560327421541
+        },
+        {
+          "cycle": 11.0,
+          "actual_soh_pct": 98.5813821191052,
+          "actual_rul_cycles": 37.0,
+          "predicted_soh_pct": 97.84329265519878,
+          "predicted_rul_cycles": 46.42560327421541
+        },
+        {
+          "cycle": 12.0,
+          "actual_soh_pct": 98.1167493451325,
+          "actual_rul_cycles": 36.0,
+          "predicted_soh_pct": 97.84329265519878,
+          "predicted_rul_cycles": 46.42560327421541
+        },
+        {
+          "cycle": 13.0,
+          "actual_soh_pct": 97.61688115843813,
+          "actual_rul_cycles": 35.0,
+          "predicted_soh_pct": 97.84329265519878,
+          "predicted_rul_cycles": 47.15122703458602
+        },
+        {
+          "cycle": 14.0,
+          "actual_soh_pct": 97.36172565159954,
+          "actual_rul_cycles": 34.0,
+          "predicted_soh_pct": 97.84329265519878,
+          "predicted_rul_cycles": 46.42560327421541
+        },
+        {
+          "cycle": 15.0,
+          "actual_soh_pct": 96.87390688065454,
+          "actual_rul_cycles": 33.0,
+          "predicted_soh_pct": 93.79945885487096,
+          "predicted_rul_cycles": 53.010918466907974
+        },
+        {
+          "cycle": 16.0,
+          "actual_soh_pct": 96.84009548979414,
+          "actual_rul_cycles": 32.0,
+          "predicted_soh_pct": 93.79945885487096,
+          "predicted_rul_cycles": 53.010918466907974
+        },
+        {
+          "cycle": 17.0,
+          "actual_soh_pct": 96.18084639477829,
+          "actual_rul_cycles": 31.0,
+          "predicted_soh_pct": 93.79945885487096,
+          "predicted_rul_cycles": 52.33959345882757
+        },
+        {
+          "cycle": 18.0,
+          "actual_soh_pct": 95.7786515024161,
+          "actual_rul_cycles": 30.0,
+          "predicted_soh_pct": 93.79945885487096,
+          "predicted_rul_cycles": 53.010918466907974
+        },
+        {
+          "cycle": 19.0,
+          "actual_soh_pct": 95.45915941815197,
+          "actual_rul_cycles": 29.0,
+          "predicted_soh_pct": 92.81569707468701,
+          "predicted_rul_cycles": 52.33959345882757
+        },
+        {
+          "cycle": 20.0,
+          "actual_soh_pct": 94.98620159329789,
+          "actual_rul_cycles": 28.0,
+          "predicted_soh_pct": 92.81569707468701,
+          "predicted_rul_cycles": 53.010918466907974
+        },
+        {
+          "cycle": 21.0,
+          "actual_soh_pct": 94.671821382382,
+          "actual_rul_cycles": 27.0,
+          "predicted_soh_pct": 92.54754708066221,
+          "predicted_rul_cycles": 53.010918466907974
+        },
+        {
+          "cycle": 22.0,
+          "actual_soh_pct": 94.39756937724968,
+          "actual_rul_cycles": 26.0,
+          "predicted_soh_pct": 92.54754708066221,
+          "predicted_rul_cycles": 47.15122703458602
+        },
+        {
+          "cycle": 23.0,
+          "actual_soh_pct": 93.97558423235363,
+          "actual_rul_cycles": 25.0,
+          "predicted_soh_pct": 92.54754708066221,
+          "predicted_rul_cycles": 53.010918466907974
+        },
+        {
+          "cycle": 24.0,
+          "actual_soh_pct": 93.65441253256081,
+          "actual_rul_cycles": 24.0,
+          "predicted_soh_pct": 92.54754708066221,
+          "predicted_rul_cycles": 53.010918466907974
+        },
+        {
+          "cycle": 25.0,
+          "actual_soh_pct": 93.20420254410634,
+          "actual_rul_cycles": 23.0,
+          "predicted_soh_pct": 92.54754708066221,
+          "predicted_rul_cycles": 53.010918466907974
+        },
+        {
+          "cycle": 26.0,
+          "actual_soh_pct": 92.99417757625636,
+          "actual_rul_cycles": 22.0,
+          "predicted_soh_pct": 92.54754708066221,
+          "predicted_rul_cycles": 53.010918466907974
+        },
+        {
+          "cycle": 27.0,
+          "actual_soh_pct": 93.79290778691667,
+          "actual_rul_cycles": 21.0,
+          "predicted_soh_pct": 92.54754708066221,
+          "predicted_rul_cycles": 40.73130421768079
+        },
+        {
+          "cycle": 28.0,
+          "actual_soh_pct": 92.3082006863055,
+          "actual_rul_cycles": 20.0,
+          "predicted_soh_pct": 92.54754708066221,
+          "predicted_rul_cycles": 11.205071115932068
+        },
+        {
+          "cycle": 29.0,
+          "actual_soh_pct": 91.90407058474719,
+          "actual_rul_cycles": 19.0,
+          "predicted_soh_pct": 92.54754708066221,
+          "predicted_rul_cycles": 11.205071115932068
+        },
+        {
+          "cycle": 30.0,
+          "actual_soh_pct": 91.37174200229158,
+          "actual_rul_cycles": 18.0,
+          "predicted_soh_pct": 92.42064297890687,
+          "predicted_rul_cycles": 11.205071115932068
+        },
+        {
+          "cycle": 31.0,
+          "actual_soh_pct": 91.03169288449138,
+          "actual_rul_cycles": 17.0,
+          "predicted_soh_pct": 92.42064297890687,
+          "predicted_rul_cycles": 11.205071115932068
+        },
+        {
+          "cycle": 32.0,
+          "actual_soh_pct": 90.5666949767081,
+          "actual_rul_cycles": 16.0,
+          "predicted_soh_pct": 92.42064297890687,
+          "predicted_rul_cycles": 11.205071115932068
+        },
+        {
+          "cycle": 33.0,
+          "actual_soh_pct": 90.35462525951885,
+          "actual_rul_cycles": 15.0,
+          "predicted_soh_pct": 92.42064297890687,
+          "predicted_rul_cycles": 37.61998487132373
+        },
+        {
+          "cycle": 34.0,
+          "actual_soh_pct": 89.38961311151698,
+          "actual_rul_cycles": 14.0,
+          "predicted_soh_pct": 92.42064297890687,
+          "predicted_rul_cycles": 11.205071115932068
+        },
+        {
+          "cycle": 35.0,
+          "actual_soh_pct": 88.74602825697534,
+          "actual_rul_cycles": 13.0,
+          "predicted_soh_pct": 92.42064297890687,
+          "predicted_rul_cycles": 11.205071115932068
+        },
+        {
+          "cycle": 36.0,
+          "actual_soh_pct": 88.13249391504505,
+          "actual_rul_cycles": 12.0,
+          "predicted_soh_pct": 92.42064297890687,
+          "predicted_rul_cycles": 8.214972097000564
+        },
+        {
+          "cycle": 37.0,
+          "actual_soh_pct": 87.54364261871048,
+          "actual_rul_cycles": 11.0,
+          "predicted_soh_pct": 92.26564096492447,
+          "predicted_rul_cycles": 5.6725417018752555
+        },
+        {
+          "cycle": 38.0,
+          "actual_soh_pct": 86.8352830261706,
+          "actual_rul_cycles": 10.0,
+          "predicted_soh_pct": 91.9774835876208,
+          "predicted_rul_cycles": 4.009571787311314
+        },
+        {
+          "cycle": 39.0,
+          "actual_soh_pct": 86.2027252127087,
+          "actual_rul_cycles": 9.0,
+          "predicted_soh_pct": 91.9774835876208,
+          "predicted_rul_cycles": 4.009571787311314
+        },
+        {
+          "cycle": 40.0,
+          "actual_soh_pct": 85.61679498685884,
+          "actual_rul_cycles": 8.0,
+          "predicted_soh_pct": 91.9774835876208,
+          "predicted_rul_cycles": 4.009571787311314
+        },
+        {
+          "cycle": 41.0,
+          "actual_soh_pct": 84.60212464061703,
+          "actual_rul_cycles": 7.0,
+          "predicted_soh_pct": 91.9774835876208,
+          "predicted_rul_cycles": 4.009571787311314
+        },
+        {
+          "cycle": 42.0,
+          "actual_soh_pct": 83.9187036873403,
+          "actual_rul_cycles": 6.0,
+          "predicted_soh_pct": 91.9774835876208,
+          "predicted_rul_cycles": 4.009571787311314
+        },
+        {
+          "cycle": 43.0,
+          "actual_soh_pct": 83.05508919853858,
+          "actual_rul_cycles": 5.0,
+          "predicted_soh_pct": 84.94444593345025,
+          "predicted_rul_cycles": 3.121754560170613
+        },
+        {
+          "cycle": 44.0,
+          "actual_soh_pct": 82.26249323589614,
+          "actual_rul_cycles": 4.0,
+          "predicted_soh_pct": 84.94444593345025,
+          "predicted_rul_cycles": 3.121754560170613
+        },
+        {
+          "cycle": 45.0,
+          "actual_soh_pct": 81.45474422011434,
+          "actual_rul_cycles": 3.0,
+          "predicted_soh_pct": 84.71741941733637,
+          "predicted_rul_cycles": 3.121754560170613
+        },
+        {
+          "cycle": 46.0,
+          "actual_soh_pct": 80.85990472928614,
+          "actual_rul_cycles": 2.0,
+          "predicted_soh_pct": 84.56610731486653,
+          "predicted_rul_cycles": 3.121754560170613
+        },
+        {
+          "cycle": 47.0,
+          "actual_soh_pct": 80.66554400191036,
+          "actual_rul_cycles": 1.0,
+          "predicted_soh_pct": 84.56610731486653,
+          "predicted_rul_cycles": 4.009571787311314
+        },
+        {
+          "cycle": 48.0,
+          "actual_soh_pct": 79.66960502015172,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 84.56610731486653,
+          "predicted_rul_cycles": 3.121754560170613
+        },
+        {
+          "cycle": 49.0,
+          "actual_soh_pct": 78.67742691664213,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 79.94885745669897,
+          "predicted_rul_cycles": 0.3171270839816639
+        },
+        {
+          "cycle": 50.0,
+          "actual_soh_pct": 77.89702642327333,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 79.94885745669897,
+          "predicted_rul_cycles": 0.3171270839816639
+        },
+        {
+          "cycle": 51.0,
+          "actual_soh_pct": 95.50458206418905,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 73.86067110941747,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 52.0,
+          "actual_soh_pct": 79.26667986016835,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 76.41635512349345,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 53.0,
+          "actual_soh_pct": 77.07708193821792,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 76.41635512349345,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 54.0,
+          "actual_soh_pct": 75.54644100423482,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 76.82289217724332,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 55.0,
+          "actual_soh_pct": 74.40780772929855,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 72.62633702356632,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 56.0,
+          "actual_soh_pct": 73.10139546839731,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 70.8942514391444,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 57.0,
+          "actual_soh_pct": 72.1835951221044,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 70.51662401861985,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 58.0,
+          "actual_soh_pct": 71.00837543934726,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 69.0915124760789,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 59.0,
+          "actual_soh_pct": 69.87678924695533,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 69.09601294096498,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 60.0,
+          "actual_soh_pct": 68.85386687659425,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 67.56781532602403,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 61.0,
+          "actual_soh_pct": 68.00792486422499,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 67.56781532602403,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 62.0,
+          "actual_soh_pct": 67.0606217060366,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 66.72379827120791,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 63.0,
+          "actual_soh_pct": 66.00428959200678,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 66.70454865510187,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 64.0,
+          "actual_soh_pct": 64.91805301888982,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 66.70454865510187,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 65.0,
+          "actual_soh_pct": 64.17266885795638,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 66.70454865510187,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 66.0,
+          "actual_soh_pct": 63.20707249585755,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 63.509445477106965,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 67.0,
+          "actual_soh_pct": 62.38099376278424,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 63.509445477106965,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 68.0,
+          "actual_soh_pct": 61.25320496202242,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 63.323936557848995,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 69.0,
+          "actual_soh_pct": 62.42594173486757,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 62.531122664027855,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 70.0,
+          "actual_soh_pct": 59.40307194377524,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 62.531122664027855,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 71.0,
+          "actual_soh_pct": 58.372372223248654,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 57.60363344929424,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 72.0,
+          "actual_soh_pct": 57.393558017206566,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 57.60363344929424,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 73.0,
+          "actual_soh_pct": 56.483242914030704,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 57.60363344929424,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 74.0,
+          "actual_soh_pct": 55.509540581336836,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 57.60363344929424,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 75.0,
+          "actual_soh_pct": 54.51823879897266,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 57.32132406851283,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 76.0,
+          "actual_soh_pct": 53.52021855449366,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 57.32132406851283,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 77.0,
+          "actual_soh_pct": 52.487985271962614,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 56.41656071039584,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 78.0,
+          "actual_soh_pct": 51.57558890606641,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 53.70622422584622,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 79.0,
+          "actual_soh_pct": 50.66461656203149,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 53.70622422584622,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 80.0,
+          "actual_soh_pct": 49.624094742000096,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 53.70622422584622,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 81.0,
+          "actual_soh_pct": 48.6081099140402,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 53.70622422584622,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 82.0,
+          "actual_soh_pct": 50.70419706709918,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 53.70622422584622,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 83.0,
+          "actual_soh_pct": 47.386372183814196,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 53.70622422584622,
+          "predicted_rul_cycles": 0.019991305734395358
+        },
+        {
+          "cycle": 84.0,
+          "actual_soh_pct": 45.98944325126829,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 53.70622422584622,
+          "predicted_rul_cycles": 0.01901545678248002
+        },
+        {
+          "cycle": 85.0,
+          "actual_soh_pct": 44.96192019489382,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 53.70622422584622,
+          "predicted_rul_cycles": 0.01901545678248002
+        },
+        {
+          "cycle": 86.0,
+          "actual_soh_pct": 43.726672513676085,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 53.70622422584622,
+          "predicted_rul_cycles": 0.01901545678248002
+        }
+      ]
+    },
+    {
+      "cell_id": "P022_1_S03_C06",
+      "points": [
+        {
+          "cycle": 1.0,
+          "actual_soh_pct": 100.0,
+          "actual_rul_cycles": 612.0,
+          "predicted_soh_pct": 97.9336862513644,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 9.0,
+          "actual_soh_pct": 97.97201508741695,
+          "actual_rul_cycles": 604.0,
+          "predicted_soh_pct": 97.9336862513644,
+          "predicted_rul_cycles": 1015.281759089061
+        },
+        {
+          "cycle": 17.0,
+          "actual_soh_pct": 96.96380088360019,
+          "actual_rul_cycles": 596.0,
+          "predicted_soh_pct": 97.77820509585948,
+          "predicted_rul_cycles": 1015.281759089061
+        },
+        {
+          "cycle": 25.0,
+          "actual_soh_pct": 96.10614831502161,
+          "actual_rul_cycles": 588.0,
+          "predicted_soh_pct": 95.93567876321708,
+          "predicted_rul_cycles": 1015.281759089061
+        },
+        {
+          "cycle": 33.0,
+          "actual_soh_pct": 97.83090216691734,
+          "actual_rul_cycles": 580.0,
+          "predicted_soh_pct": 95.93567876321708,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 41.0,
+          "actual_soh_pct": 95.84271087986795,
+          "actual_rul_cycles": 572.0,
+          "predicted_soh_pct": 95.89419760226406,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 49.0,
+          "actual_soh_pct": 95.14859375868782,
+          "actual_rul_cycles": 564.0,
+          "predicted_soh_pct": 95.86741190386493,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 57.0,
+          "actual_soh_pct": 94.57581993947736,
+          "actual_rul_cycles": 556.0,
+          "predicted_soh_pct": 93.96576252842024,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 65.0,
+          "actual_soh_pct": 94.2099366318312,
+          "actual_rul_cycles": 548.0,
+          "predicted_soh_pct": 93.91439127588353,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 73.0,
+          "actual_soh_pct": 93.96543296736522,
+          "actual_rul_cycles": 540.0,
+          "predicted_soh_pct": 93.91439127588353,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 81.0,
+          "actual_soh_pct": 93.5896648504541,
+          "actual_rul_cycles": 532.0,
+          "predicted_soh_pct": 93.91439127588353,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 89.0,
+          "actual_soh_pct": 93.15029961511023,
+          "actual_rul_cycles": 524.0,
+          "predicted_soh_pct": 93.91439127588353,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 98.0,
+          "actual_soh_pct": 92.7207465066103,
+          "actual_rul_cycles": 515.0,
+          "predicted_soh_pct": 93.91439127588353,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 106.0,
+          "actual_soh_pct": 92.57632653595218,
+          "actual_rul_cycles": 507.0,
+          "predicted_soh_pct": 93.91439127588353,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 114.0,
+          "actual_soh_pct": 92.29424605979511,
+          "actual_rul_cycles": 499.0,
+          "predicted_soh_pct": 93.91439127588353,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 122.0,
+          "actual_soh_pct": 92.06671374064804,
+          "actual_rul_cycles": 491.0,
+          "predicted_soh_pct": 93.91439127588353,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 130.0,
+          "actual_soh_pct": 91.79390027317687,
+          "actual_rul_cycles": 483.0,
+          "predicted_soh_pct": 93.84943538093148,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 138.0,
+          "actual_soh_pct": 93.58439537492683,
+          "actual_rul_cycles": 475.0,
+          "predicted_soh_pct": 92.25430482153864,
+          "predicted_rul_cycles": 1107.0547914553736
+        },
+        {
+          "cycle": 146.0,
+          "actual_soh_pct": 92.46595827956347,
+          "actual_rul_cycles": 467.0,
+          "predicted_soh_pct": 92.25430482153864,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 154.0,
+          "actual_soh_pct": 91.95438305889057,
+          "actual_rul_cycles": 459.0,
+          "predicted_soh_pct": 92.25430482153864,
+          "predicted_rul_cycles": 1065.0448101550385
+        },
+        {
+          "cycle": 162.0,
+          "actual_soh_pct": 91.37132467709925,
+          "actual_rul_cycles": 451.0,
+          "predicted_soh_pct": 92.25430482153864,
+          "predicted_rul_cycles": 1107.0547914553736
+        },
+        {
+          "cycle": 170.0,
+          "actual_soh_pct": 91.09560391278545,
+          "actual_rul_cycles": 443.0,
+          "predicted_soh_pct": 92.25430482153864,
+          "predicted_rul_cycles": 1107.0547914553736
+        },
+        {
+          "cycle": 178.0,
+          "actual_soh_pct": 90.75217947324867,
+          "actual_rul_cycles": 435.0,
+          "predicted_soh_pct": 92.25430482153864,
+          "predicted_rul_cycles": 1107.0547914553736
+        },
+        {
+          "cycle": 187.0,
+          "actual_soh_pct": 90.52977126478679,
+          "actual_rul_cycles": 426.0,
+          "predicted_soh_pct": 92.25676510110804,
+          "predicted_rul_cycles": 1107.0547914553736
+        },
+        {
+          "cycle": 195.0,
+          "actual_soh_pct": 90.33291092732958,
+          "actual_rul_cycles": 418.0,
+          "predicted_soh_pct": 92.20419096414689,
+          "predicted_rul_cycles": 1107.0547914553736
+        },
+        {
+          "cycle": 203.0,
+          "actual_soh_pct": 90.0151433824291,
+          "actual_rul_cycles": 410.0,
+          "predicted_soh_pct": 91.47355218221202,
+          "predicted_rul_cycles": 1107.0547914553736
+        },
+        {
+          "cycle": 211.0,
+          "actual_soh_pct": 89.96604640699903,
+          "actual_rul_cycles": 402.0,
+          "predicted_soh_pct": 91.47355218221202,
+          "predicted_rul_cycles": 1107.0547914553736
+        },
+        {
+          "cycle": 219.0,
+          "actual_soh_pct": 89.66648580857559,
+          "actual_rul_cycles": 394.0,
+          "predicted_soh_pct": 91.47355218221202,
+          "predicted_rul_cycles": 1434.7910804759729
+        },
+        {
+          "cycle": 227.0,
+          "actual_soh_pct": 89.44611270790351,
+          "actual_rul_cycles": 386.0,
+          "predicted_soh_pct": 91.47355218221202,
+          "predicted_rul_cycles": 1434.7910804759729
+        },
+        {
+          "cycle": 235.0,
+          "actual_soh_pct": 89.27530901839846,
+          "actual_rul_cycles": 378.0,
+          "predicted_soh_pct": 91.33968846888936,
+          "predicted_rul_cycles": 1434.7910804759729
+        },
+        {
+          "cycle": 243.0,
+          "actual_soh_pct": 91.06892946425424,
+          "actual_rul_cycles": 370.0,
+          "predicted_soh_pct": 91.33968846888936,
+          "predicted_rul_cycles": 1015.281759089061
+        },
+        {
+          "cycle": 251.0,
+          "actual_soh_pct": 90.9885790477658,
+          "actual_rul_cycles": 362.0,
+          "predicted_soh_pct": 91.33968846888936,
+          "predicted_rul_cycles": 1015.281759089061
+        },
+        {
+          "cycle": 259.0,
+          "actual_soh_pct": 91.20015757548886,
+          "actual_rul_cycles": 354.0,
+          "predicted_soh_pct": 90.59789575341148,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 267.0,
+          "actual_soh_pct": 89.99868081405766,
+          "actual_rul_cycles": 346.0,
+          "predicted_soh_pct": 90.59789575341148,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 276.0,
+          "actual_soh_pct": 89.13801192500482,
+          "actual_rul_cycles": 337.0,
+          "predicted_soh_pct": 90.59789575341148,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 284.0,
+          "actual_soh_pct": 88.81403003310321,
+          "actual_rul_cycles": 329.0,
+          "predicted_soh_pct": 90.59789575341148,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 292.0,
+          "actual_soh_pct": 88.59031354106212,
+          "actual_rul_cycles": 321.0,
+          "predicted_soh_pct": 90.37143262871439,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 300.0,
+          "actual_soh_pct": 88.28919027058573,
+          "actual_rul_cycles": 313.0,
+          "predicted_soh_pct": 90.37143262871439,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 308.0,
+          "actual_soh_pct": 88.09803550318222,
+          "actual_rul_cycles": 305.0,
+          "predicted_soh_pct": 90.6003560329809,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 316.0,
+          "actual_soh_pct": 87.8083233728132,
+          "actual_rul_cycles": 297.0,
+          "predicted_soh_pct": 90.6003560329809,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 324.0,
+          "actual_soh_pct": 87.66056001078607,
+          "actual_rul_cycles": 289.0,
+          "predicted_soh_pct": 90.6003560329809,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 332.0,
+          "actual_soh_pct": 87.58082739487669,
+          "actual_rul_cycles": 281.0,
+          "predicted_soh_pct": 90.54601780028597,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 340.0,
+          "actual_soh_pct": 87.27341709497811,
+          "actual_rul_cycles": 273.0,
+          "predicted_soh_pct": 90.49121106812007,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 348.0,
+          "actual_soh_pct": 87.12699835774069,
+          "actual_rul_cycles": 265.0,
+          "predicted_soh_pct": 90.20004603270309,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 356.0,
+          "actual_soh_pct": 86.90895109454276,
+          "actual_rul_cycles": 257.0,
+          "predicted_soh_pct": 90.20004603270309,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 365.0,
+          "actual_soh_pct": 86.70602177492653,
+          "actual_rul_cycles": 248.0,
+          "predicted_soh_pct": 90.20004603270309,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 373.0,
+          "actual_soh_pct": 86.49073644372909,
+          "actual_rul_cycles": 240.0,
+          "predicted_soh_pct": 90.12449691486776,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 381.0,
+          "actual_soh_pct": 86.23761991236681,
+          "actual_rul_cycles": 232.0,
+          "predicted_soh_pct": 89.96345065518085,
+          "predicted_rul_cycles": 1142.5779432450652
+        },
+        {
+          "cycle": 389.0,
+          "actual_soh_pct": 88.10159694181445,
+          "actual_rul_cycles": 224.0,
+          "predicted_soh_pct": 83.39113238513092,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 397.0,
+          "actual_soh_pct": 87.15650742069349,
+          "actual_rul_cycles": 216.0,
+          "predicted_soh_pct": 83.39113238513092,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 405.0,
+          "actual_soh_pct": 86.45813837788099,
+          "actual_rul_cycles": 208.0,
+          "predicted_soh_pct": 83.39113238513092,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 413.0,
+          "actual_soh_pct": 86.09167361086631,
+          "actual_rul_cycles": 200.0,
+          "predicted_soh_pct": 83.39113238513092,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 421.0,
+          "actual_soh_pct": 85.85690939082319,
+          "actual_rul_cycles": 192.0,
+          "predicted_soh_pct": 83.39113238513092,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 429.0,
+          "actual_soh_pct": 85.54212182518641,
+          "actual_rul_cycles": 184.0,
+          "predicted_soh_pct": 83.49940999554282,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 437.0,
+          "actual_soh_pct": 85.25971427813455,
+          "actual_rul_cycles": 176.0,
+          "predicted_soh_pct": 83.39113238513092,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 445.0,
+          "actual_soh_pct": 85.05634886399193,
+          "actual_rul_cycles": 168.0,
+          "predicted_soh_pct": 83.39113238513092,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 454.0,
+          "actual_soh_pct": 84.72978674614248,
+          "actual_rul_cycles": 159.0,
+          "predicted_soh_pct": 83.39113238513092,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 462.0,
+          "actual_soh_pct": 84.61040586954158,
+          "actual_rul_cycles": 151.0,
+          "predicted_soh_pct": 83.67001946034821,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 470.0,
+          "actual_soh_pct": 84.64703780975886,
+          "actual_rul_cycles": 143.0,
+          "predicted_soh_pct": 83.77829707076012,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 478.0,
+          "actual_soh_pct": 84.51588238094529,
+          "actual_rul_cycles": 135.0,
+          "predicted_soh_pct": 83.77829707076012,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 486.0,
+          "actual_soh_pct": 84.30085143822158,
+          "actual_rul_cycles": 127.0,
+          "predicted_soh_pct": 83.77829707076012,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 494.0,
+          "actual_soh_pct": 83.98490095384776,
+          "actual_rul_cycles": 119.0,
+          "predicted_soh_pct": 83.77829707076012,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 502.0,
+          "actual_soh_pct": 83.82441816813406,
+          "actual_rul_cycles": 111.0,
+          "predicted_soh_pct": 83.77829707076012,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 510.0,
+          "actual_soh_pct": 83.55175006550503,
+          "actual_rul_cycles": 103.0,
+          "predicted_soh_pct": 83.77829707076012,
+          "predicted_rul_cycles": 1130.7093647522931
+        },
+        {
+          "cycle": 518.0,
+          "actual_soh_pct": 85.71615988242893,
+          "actual_rul_cycles": 95.0,
+          "predicted_soh_pct": 78.96243366945723,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 526.0,
+          "actual_soh_pct": 84.60215641475061,
+          "actual_rul_cycles": 87.0,
+          "predicted_soh_pct": 79.01044484315058,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 534.0,
+          "actual_soh_pct": 83.99845622537656,
+          "actual_rul_cycles": 79.0,
+          "predicted_soh_pct": 79.36717578119982,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 543.0,
+          "actual_soh_pct": 83.05271256246601,
+          "actual_rul_cycles": 70.0,
+          "predicted_soh_pct": 79.43766837544223,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 551.0,
+          "actual_soh_pct": 82.57573417422049,
+          "actual_rul_cycles": 62.0,
+          "predicted_soh_pct": 79.43766837544223,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 559.0,
+          "actual_soh_pct": 82.19691339562459,
+          "actual_rul_cycles": 54.0,
+          "predicted_soh_pct": 79.43766837544223,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 567.0,
+          "actual_soh_pct": 81.87958194525051,
+          "actual_rul_cycles": 46.0,
+          "predicted_soh_pct": 79.35445849041866,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 575.0,
+          "actual_soh_pct": 81.48760564844167,
+          "actual_rul_cycles": 38.0,
+          "predicted_soh_pct": 79.35445849041866,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 583.0,
+          "actual_soh_pct": 81.2051981013898,
+          "actual_rul_cycles": 30.0,
+          "predicted_soh_pct": 79.35445849041866,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 591.0,
+          "actual_soh_pct": 80.98362574077015,
+          "actual_rul_cycles": 22.0,
+          "predicted_soh_pct": 79.35445849041866,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 599.0,
+          "actual_soh_pct": 80.58954165375039,
+          "actual_rul_cycles": 14.0,
+          "predicted_soh_pct": 79.43766837544223,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 607.0,
+          "actual_soh_pct": 80.12164856813814,
+          "actual_rul_cycles": 6.0,
+          "predicted_soh_pct": 79.43766837544223,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 615.0,
+          "actual_soh_pct": 79.88397705125237,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 79.43766837544223,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 623.0,
+          "actual_soh_pct": 79.55250886998097,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 79.43766837544223,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 632.0,
+          "actual_soh_pct": 79.16616546080472,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 79.43766837544223,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 640.0,
+          "actual_soh_pct": 78.57620224901216,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 79.43766837544223,
+          "predicted_rul_cycles": 139.3188170820727
+        },
+        {
+          "cycle": 648.0,
+          "actual_soh_pct": 77.94793540131779,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 79.43766837544223,
+          "predicted_rul_cycles": 564.5485702540585
+        },
+        {
+          "cycle": 656.0,
+          "actual_soh_pct": 79.24604344155624,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 78.459889415975,
+          "predicted_rul_cycles": 355.96918431087136
+        },
+        {
+          "cycle": 664.0,
+          "actual_soh_pct": 78.02814045296412,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 78.459889415975,
+          "predicted_rul_cycles": 337.03194084070134
+        },
+        {
+          "cycle": 672.0,
+          "actual_soh_pct": 76.74816667678162,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 77.73357186114174,
+          "predicted_rul_cycles": 337.03194084070134
+        },
+        {
+          "cycle": 680.0,
+          "actual_soh_pct": 75.14704562311911,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 72.83849504225388,
+          "predicted_rul_cycles": 337.03194084070134
+        },
+        {
+          "cycle": 688.0,
+          "actual_soh_pct": 73.30563648541245,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 72.83849504225388,
+          "predicted_rul_cycles": 337.03194084070134
+        },
+        {
+          "cycle": 696.0,
+          "actual_soh_pct": 71.47534775812889,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 72.83849504225388,
+          "predicted_rul_cycles": 337.03194084070134
+        },
+        {
+          "cycle": 704.0,
+          "actual_soh_pct": 69.7230109274386,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 72.77689100411519,
+          "predicted_rul_cycles": 337.03194084070134
+        },
+        {
+          "cycle": 712.0,
+          "actual_soh_pct": 68.14260436377988,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 71.02182287780127,
+          "predicted_rul_cycles": 337.03194084070134
+        },
+        {
+          "cycle": 721.0,
+          "actual_soh_pct": 66.30246716844188,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 71.02182287780127,
+          "predicted_rul_cycles": 337.03194084070134
+        },
+        {
+          "cycle": 729.0,
+          "actual_soh_pct": 64.86001183996639,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 71.02182287780127,
+          "predicted_rul_cycles": 337.03194084070134
+        },
+        {
+          "cycle": 737.0,
+          "actual_soh_pct": 63.28243989072924,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 71.02182287780127,
+          "predicted_rul_cycles": 337.03194084070134
+        },
+        {
+          "cycle": 745.0,
+          "actual_soh_pct": 61.647630534902646,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 71.02182287780127,
+          "predicted_rul_cycles": 337.03194084070134
+        },
+        {
+          "cycle": 753.0,
+          "actual_soh_pct": 59.70730062212518,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 71.02182287780127,
+          "predicted_rul_cycles": 337.03194084070134
+        },
+        {
+          "cycle": 761.0,
+          "actual_soh_pct": 57.77529284655977,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 71.02182287780127,
+          "predicted_rul_cycles": 337.03194084070134
+        },
+        {
+          "cycle": 769.0,
+          "actual_soh_pct": 55.60310601058184,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 70.8298852315588,
+          "predicted_rul_cycles": 335.8941509066094
+        },
+        {
+          "cycle": 777.0,
+          "actual_soh_pct": 53.21894089356495,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 70.8298852315588,
+          "predicted_rul_cycles": 335.8941509066094
+        },
+        {
+          "cycle": 785.0,
+          "actual_soh_pct": 50.910910612614686,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 70.8298852315588,
+          "predicted_rul_cycles": 335.8941509066094
+        },
+        {
+          "cycle": 793.0,
+          "actual_soh_pct": 48.449920176531066,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 70.8298852315588,
+          "predicted_rul_cycles": 335.8941509066094
+        },
+        {
+          "cycle": 801.0,
+          "actual_soh_pct": 46.17492405595529,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 70.8298852315588,
+          "predicted_rul_cycles": 335.8941509066094
+        },
+        {
+          "cycle": 810.0,
+          "actual_soh_pct": 44.16732656248126,
+          "actual_rul_cycles": 0.0,
+          "predicted_soh_pct": 61.630920253990254,
+          "predicted_rul_cycles": 66.67526855951994
+        }
+      ]
+    }
+  ],
+  "rul_diagnostics": {
+    "target_scale": "log1p",
+    "inner_validation": {
+      "raw": {
+        "mae_cycles": 242.69928975708265,
+        "post_eol": {
+          "rows": 15861,
+          "mae_cycles": 65.29691186452806,
+          "fraction_within_20_cycles": 0.5374818737784502
+        }
+      },
+      "log1p": {
+        "mae_cycles": 211.22677707435597,
+        "post_eol": {
+          "rows": 15861,
+          "mae_cycles": 20.421797626689077,
+          "fraction_within_20_cycles": 0.8641321480360633
+        }
+      }
+    },
+    "held_out_post_eol": {
+      "rows": 14384,
+      "mae_cycles": 18.796001091103943,
+      "fraction_within_20_cycles": 0.9097608453837598
+    },
+    "pack_c12": {
+      "source_cell": "P040_3_S08_C01",
+      "cycle": 500,
+      "true_soh_pct": 75.6532521699921,
+      "true_rul_cycles": 0,
+      "predicted_rul_cycles": 0.10670117820296714
+    }
+  },
+  "methodology": {
+    "population": "Cells with multiple valid regular operating charge capacities and a completed reference pulse. Calendar-only and empty calibration cells have no operating-cycle trajectory.",
+    "soh_pct": "100 times KIT cap_aged_est_Ah divided by the first valid operating-charge capacity of that cell, capped at 100%. One first valid charge per operating cycle.",
+    "rul_cycles": "Cycles to the first observed operating-charge capacity at or below 80% of the initial value. Retain zero labels for all subsequent observations, including below 70%. Cells without a crossing contribute only to SoH supervision.",
+    "pulse_join": "Per physical cell, assign completed 50% SoC room-temperature pulses the last recorded EOC operating cycle, and use the latest available pulse at or before each charge timestamp. Exclude observations before the first usable pulse.",
+    "history_features": "First available pulse and charge telemetry set the per-cell baselines. Voltage and temperature slopes compare the present observation to earlier telemetry. Resistance slope uses pulse measurements available by each endpoint. The thermal stress proxy accumulates cycles weighted by prior mean charge temperature and C-rate, with temperature weight doubling per 10 \u00b0C above 25 \u00b0C.",
+    "evaluation": "The RUL target scale is selected on an inner training-cell split by the fraction of post-EOL validation predictions within 20 cycles and overall validation MAE for ties. Row-weighted outer metrics use all eligible held-out rows. GRU uses the six most recent observations within each cell, including the current observation.",
+    "lightgbm": "Uniform full-dropout DART with unit learning rate averages subsampled leaf-wise trees. Weight RUL training observations between 70% and 90% SoH by two. For the log1p variant, decode each tree's leaves to cycles before averaging so native predictions and TreeSHAP contributions are in cycles.",
+    "pack": "Twelve training trajectories with known threshold cycles, sampled at the same 101 observed cycles from 0 to 500. At cycle 500, select ten cells closest to 94% among those at or above 90%, one closest to 85% between 80% and 90%, and one closest to 76% at or below 80%."
+  }
+}

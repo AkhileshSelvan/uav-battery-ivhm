@@ -1,0 +1,7 @@
+# Tested with CPython 3.11. Install torch for the GRU benchmark (optional).
+pandas==3.0.3
+numpy==2.4.4
+scikit-learn==1.9.0
+lightgbm==4.6.0
+shap==0.51.0
+joblib==1.5.3
