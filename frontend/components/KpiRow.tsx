@@ -83,7 +83,7 @@ export function KpiRow({ data }: { data: EvaluateResponse | null }) {
         unit="kW"
         tone={sopTone}
         meter={sopRatio}
-        caption={`Rated ${fmt(physics.sop_kw_raw, 2)} kW · temp ×${fmt(physics.derate_temperature, 2)} · resistance ×${fmt(physics.derate_resistance, 2)}`}
+        caption={`Base ${fmt(physics.sop_kw_raw, 2)} kW · temp ×${fmt(physics.derate_temperature, 2)} · resistance ×${fmt(physics.derate_resistance, 2)}`}
       />
       <Kpi
         label="Remaining Useful Life"
@@ -91,7 +91,7 @@ export function KpiRow({ data }: { data: EvaluateResponse | null }) {
         unit="cycles"
         tone={rulTone}
         meter={Math.min(100, (kpis.rul_cycles / 1000) * 100)}
-        caption={`Weakest-link pack life to 80% SoH · ${physics.limiting_rul_cell}`}
+        caption={`Weakest-link pack life to 80% SoH · ${physics.limiting_rul_cell}${data.scenario === "cold_altitude" ? " · cold-derated" : ""}`}
       />
     </div>
   );

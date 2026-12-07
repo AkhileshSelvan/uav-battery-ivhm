@@ -83,6 +83,10 @@ export function InspectionReport({ data, generatedAt }: { data: EvaluateResponse
 
       <Section title={`Diagnostics · ${d.selected_cell}`}>
         <p className="font-semibold">{d.headline}</p>
+        {d.status_note ? <p>{d.status_note}</p> : null}
+        {d.rul_adjustment ? (
+          <p>{d.rul_adjustment.explanation}. The derating is an engineering assumption.</p>
+        ) : null}
         <p className="mt-1">
           Resistance growth {d.indicators.resistance_growth} · Capacity fade {d.indicators.capacity_fade} · Voltage deviation{" "}
           {d.indicators.voltage_deviation} · Temperature trend {d.indicators.temperature_trend}
@@ -118,7 +122,7 @@ export function InspectionReport({ data, generatedAt }: { data: EvaluateResponse
 
       <Section title="Mission readiness">
         <p>
-          <b>{m.verdict}</b> for {m.label}: safe margin {fmt(m.safe_margin_pct, 0)}% · limiting factor: {m.limiting_factor}
+          <b>{m.verdict}</b> for {m.label}: {m.safe_margin_pct < 0 ? "deficit" : "safe margin"} {fmt(Math.abs(m.safe_margin_pct), 0)}% · limiting factor: {m.limiting_factor}
         </p>
         <p className="mt-1">
           All profiles: {m.profiles.map((p) => `${p.label} ${p.verdict} (${fmt(p.safe_margin_pct, 0)}%)`).join(" · ")}

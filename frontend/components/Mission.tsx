@@ -5,6 +5,10 @@ import type { MissionReadiness, ProfileId } from "@/lib/types";
 import { PROFILES, TONE_CLASSES, cx, fmt, verdictTone } from "@/lib/ui";
 import { Badge, Card, CardHeader, Dot, Meter } from "./primitives";
 
+// A negative margin is a shortfall against demand, so say so rather than print a negative "margin".
+const marginText = (pct: number, kind: string) =>
+  pct < 0 ? `${fmt(-pct, 0)}% ${kind} deficit` : `${fmt(pct, 0)}% ${kind} margin`;
+
 function Stat({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
     <div className="rounded-[8px] border border-line bg-canvas px-3 py-2">
@@ -65,7 +69,9 @@ export function Mission({
           <>
             <div>
               <div className="mb-1.5 flex items-baseline justify-between">
-                <span className="eyebrow">Safe power / endurance margin</span>
+                <span className="eyebrow">
+                  {data.safe_margin_pct < 0 ? "Power / endurance deficit (share of demand)" : "Safe power / endurance margin"}
+                </span>
                 <span className={cx("num text-xl font-semibold", TONE_CLASSES[tone].fg)}>
                   {data.safe_margin_pct < 0 ? "−" : ""}
                   {fmt(Math.abs(data.safe_margin_pct), 0)}%
@@ -89,8 +95,8 @@ export function Mission({
 
             <div className="grid grid-cols-3 gap-2">
               <Stat label="Endurance" value={`${data.duration_min} min`} sub={`${fmt(data.required_wh)} Wh needed`} />
-              <Stat label="Usable energy" value={`${fmt(data.usable_wh)} Wh`} sub={`${fmt(data.energy_margin_pct, 0)}% energy margin`} />
-              <Stat label="Peak vs SoP" value={`${fmt(data.peak_kw, 1)} / ${fmt(data.sop_kw, 1)} kW`} sub={`${fmt(data.power_margin_pct, 0)}% power margin`} />
+              <Stat label="Usable energy" value={`${fmt(data.usable_wh)} Wh`} sub={marginText(data.energy_margin_pct, "energy")} />
+              <Stat label="Peak vs SoP" value={`${fmt(data.peak_kw, 1)} / ${fmt(data.sop_kw, 1)} kW`} sub={marginText(data.power_margin_pct, "power")} />
             </div>
 
             <p className="mt-auto text-[13px] leading-relaxed text-ink-mute">{data.summary}</p>

@@ -72,6 +72,16 @@ export interface Diagnostics {
   shap_features: ShapFeature[];
   plain_english_summary: string;
   selected_cell: string;
+  /** Why the cell is flagged when no rule-based indicator is raised. */
+  status_note: string | null;
+  /** Set when the reported RUL is derated from the model output that TreeSHAP explains. */
+  rul_adjustment: {
+    model_cycles: number;
+    nominal_cycles: number;
+    reported_cycles: number;
+    acceleration: number;
+    explanation: string;
+  } | null;
   other_features_shap: number;
   other_features_count: number;
   scenario_effect: {
@@ -83,7 +93,7 @@ export interface Diagnostics {
 }
 
 export interface Maintenance {
-  status: "Normal" | "Inspection advised" | "Immediate service";
+  status: "Normal" | "Inspection advised" | "Thermal conditioning" | "Immediate service";
   priority: "low" | "medium" | "high";
   actions: string[];
 }

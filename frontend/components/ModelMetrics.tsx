@@ -197,6 +197,15 @@ function ActualVsPredicted({ report }: { report: ModelReport }) {
     () => sel.points.reduce((a, p) => a + Math.abs(p.predicted_rul_cycles - p.actual_rul_cycles), 0) / sel.points.length,
     [sel],
   );
+  const { bias, postEolMae } = useMemo(() => {
+    const err = sel.points.map((p) => p.predicted_rul_cycles - p.actual_rul_cycles);
+    const post = err.filter((_, i) => sel.points[i].actual_rul_cycles === 0);
+    return {
+      bias: err.reduce((a, e) => a + e, 0) / err.length,
+      postEolMae: post.length ? post.reduce((a, e) => a + Math.abs(e), 0) / post.length : null,
+    };
+  }, [sel]);
+  const pooled = report.rul_diagnostics.held_out_post_eol.mae_cycles;
   return (
     <Card className="flex h-full flex-col">
       <CardHeader
@@ -218,6 +227,11 @@ function ActualVsPredicted({ report }: { report: ModelReport }) {
           </div>
         }
       />
+      <p className="num px-4 pt-2 text-xs text-ink-mute">
+        Whole-life MAE for this cell (mean bias {bias > 0 ? "+" : ""}
+        {fmt(bias)}
+        {postEolMae === null ? "" : `, ${fmt(postEolMae)} after EOL`}); the {fmt(pooled, 1)}-cycle figure pools post-EOL rows of all held-out cells.
+      </p>
       <div className="h-[330px] p-3">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={sel.points} margin={{ top: 8, right: 12, bottom: 4, left: 0 }}>

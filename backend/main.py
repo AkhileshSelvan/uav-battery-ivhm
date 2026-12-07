@@ -94,7 +94,7 @@ class Diagnostics(_Open):
 
 
 class Maintenance(BaseModel):
-    status: Literal["Normal", "Inspection advised", "Immediate service"]
+    status: Literal["Normal", "Inspection advised", "Thermal conditioning", "Immediate service"]
     priority: Literal["low", "medium", "high"]
     actions: list[str]
 

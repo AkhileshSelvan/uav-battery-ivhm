@@ -14,7 +14,7 @@ export const cellTone = (s: CellStatus): Tone => (s === "healthy" ? "sage" : s =
 export const levelTone = (l: Level): Tone => (l === "Low" ? "sage" : l === "Medium" ? "amber" : "coral");
 export const verdictTone = (v: Verdict): Tone => (v === "READY" ? "sage" : v === "REVIEW REQUIRED" ? "amber" : "coral");
 export const maintenanceTone = (s: string): Tone =>
-  s === "Normal" ? "sage" : s === "Inspection advised" ? "amber" : "coral";
+  s === "Normal" ? "sage" : s === "Inspection advised" || s === "Thermal conditioning" ? "amber" : "coral";
 export const severityTone = (s: "normal" | "warning" | "critical"): Tone =>
   s === "normal" ? "sage" : s === "warning" ? "amber" : "coral";
 
@@ -31,8 +31,9 @@ export const PROFILES: { id: ProfileId; label: string }[] = [
   { id: "heavy_payload", label: "Heavy Payload" },
 ];
 
+// Values that round to zero print as "0", never "-0".
 export const fmt = (n: number, d = 0) =>
-  n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  (Math.abs(n) < 0.5 / 10 ** d ? 0 : n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");
 

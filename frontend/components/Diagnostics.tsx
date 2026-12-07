@@ -39,6 +39,7 @@ export function Diagnostics({ diag, rul }: { diag: Diag | null; rul: number | nu
       <div className="flex flex-1 flex-col gap-3.5 p-4">
         <div>
           <p className="text-[15px] font-semibold leading-snug text-ink">{diag.headline}</p>
+          {diag.status_note ? <p className="mt-0.5 text-xs font-medium text-amber-fg">{diag.status_note}</p> : null}
           {diag.scenario_effect ? (
             <p className="num mt-0.5 text-xs text-ink-mute">
               Scenario effect vs un-faulted: RUL {diag.scenario_effect.delta_rul > 0 ? "+" : ""}
@@ -67,12 +68,18 @@ export function Diagnostics({ diag, rul }: { diag: Diag | null; rul: number | nu
         <div>
           <div className="flex flex-wrap items-baseline justify-between gap-x-3">
             <h3 className="eyebrow">
-              Why {diag.selected_cell} {diag.shap_target.replace(/\s*\(.*\)/, "")} = {rul === null ? "–" : fmt(diag.shap_prediction)} cycles
+              Why {diag.selected_cell} {diag.rul_adjustment ? "model output" : diag.shap_target.replace(/\s*\(.*\)/, "")} ={" "}
+              {rul === null ? "–" : fmt(diag.shap_prediction)} cycles
             </h3>
             <span className="num text-[11px] text-ink-mute">
               TreeSHAP · baseline {fmt(diag.shap_base_value)} → {fmt(diag.shap_prediction)}
             </span>
           </div>
+          {diag.rul_adjustment ? (
+            <p className="num mt-0.5 text-xs text-ink-mute">
+              {diag.rul_adjustment.explanation}. The derating is an assumption outside the SHAP attribution.
+            </p>
+          ) : null}
           <div className="mt-1.5">
             <ShapChart features={diag.shap_features} />
           </div>

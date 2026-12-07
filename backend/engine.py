@@ -42,6 +42,14 @@ SOC_RESERVE_PCT = 15.0     # landing reserve that mission energy may not touch
 THERMAL_K_PER_W = 30.0     # K of self-heating per W dissipated in one cell
 REFERENCE_TEMP_C = 25.0    # the KIT reference temperature; temperature deltas are mapped onto ambient
 
+# Thermal-stress life adjustment (engineering assumption, not learned from the data).
+# The RUL model is not monotonic in temperature, C-rate or sag, so on its own it can report *longer*
+# life under stress. Degradation rate is taken to double per +10 C (the same weighting used for
+# cumulative_thermal_stress).
+THERMAL_STRESS_DELTA_C = 14.0
+THERMAL_ACCELERATION = round(2.0 ** (THERMAL_STRESS_DELTA_C / 10.0), 2)   # 2.64, exactly as displayed
+COLD_SERVICE_TEMP_C = 10.0  # warm the pack above this before judging cold-soaked health
+
 # Open-circuit voltage curve of an NMC cell (SoC % -> V)
 OCV_SOC = [0, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
 OCV_V = [3.00, 3.35, 3.45, 3.55, 3.62, 3.68, 3.75, 3.84, 3.93, 4.03, 4.12, 4.20]
@@ -73,7 +81,13 @@ SHAP_TOP_N = 8
 
 
 def _r(x: float, n: int = 1) -> float:
-    return round(float(x), n)
+    return round(float(x), n) + 0.0  # + 0.0 turns -0.0 into 0.0
+
+
+def _signed(x: float, n: int = 0) -> str:
+    """Signed number for text; anything that rounds to zero prints as 0, never -0 or +0."""
+    v = _r(x, n)
+    return f"{0:.{n}f}" if v == 0 else f"{v:+,.{n}f}"
 
 
 # --------------------------------------------------------------------------------------
@@ -130,8 +144,8 @@ def apply_scenario(features: list[dict], scenario: str, ambient_c: float) -> lis
         _inject_temperature(f, 5.0, trend=True)  # +5 C
     elif scenario == "thermal_stress":
         for f in out:
-            _inject_temperature(f, 14.0, trend=True)   # +14 C pack temperature
-            _inject_duty(f, 14.0, 2.0)                 # 2 C-class duty, thermally weighted
+            _inject_temperature(f, THERMAL_STRESS_DELTA_C, trend=True)   # +14 C pack temperature
+            _inject_duty(f, THERMAL_STRESS_DELTA_C, 2.0)                 # 2 C-class duty, thermally weighted
             _inject_resistance(f, 1.04)                # accelerated film growth under hot, high-rate duty
             _inject_sag(f, 0.007)
     elif scenario == "cold_altitude":
@@ -147,22 +161,22 @@ def apply_scenario(features: list[dict], scenario: str, ambient_c: float) -> lis
 def _phrase(feature: str, v: float, ctx: dict) -> str:
     g = ctx["growth_pct"]
     table = {
-        "r_ref_1s_mOhm": f"1 s pulse resistance of {v:.1f} mΩ ({g:+.0f}% vs fresh)",
+        "r_ref_1s_mOhm": f"1 s pulse resistance of {v:.1f} mΩ ({_signed(g)}% vs fresh)",
         "r_ref_10ms_mOhm": f"10 ms pulse resistance of {v:.1f} mΩ",
-        "resistance_growth_pct": f"resistance growth of {v:+.1f}%",
+        "resistance_growth_pct": f"resistance growth of {_signed(v, 1)}%",
         "resistance_ratio": f"resistance at {v:.2f}× its fresh value",
-        "resistance_delta_mohm": f"a {v:+.2f} mΩ resistance change",
-        "resistance_slope_50": f"a resistance trend of {v:+.2f} mΩ per 50 cycles",
+        "resistance_delta_mohm": f"a {_signed(v, 2)} mΩ resistance change",
+        "resistance_slope_50": f"a resistance trend of {_signed(v, 2)} mΩ per 50 cycles",
         "r0_mohm": f"a fresh-cell resistance of {v:.1f} mΩ",
         "discharge_voltage_drop_v": f"a {v:.2f} V discharge voltage drop",
-        "discharge_drop_delta_v": f"a {v:+.3f} V shift in discharge voltage drop",
-        "discharge_drop_slope_50": f"a {v:+.4f} V/50-cycle drift in voltage drop",
+        "discharge_drop_delta_v": f"a {_signed(v, 3)} V shift in discharge voltage drop",
+        "discharge_drop_slope_50": f"a {_signed(v, 4)} V/50-cycle drift in voltage drop",
         "voltage_v": f"an end-of-charge voltage of {v:.3f} V",
-        "voltage_delta_v": f"a {v * 1000:+.0f} mV voltage shift from baseline",
+        "voltage_delta_v": f"a {_signed(v * 1000)} mV voltage shift from baseline",
         "initial_voltage_v": f"a {v:.3f} V initial voltage",
         "temp_c": f"a cell temperature of {v:.1f} °C",
-        "temperature_delta_c": f"a {v:+.1f} °C temperature change from baseline",
-        "temperature_slope_50": f"a {v:+.2f} °C/50-cycle temperature trend",
+        "temperature_delta_c": f"a {_signed(v, 1)} °C temperature change from baseline",
+        "temperature_slope_50": f"a {_signed(v, 2)} °C/50-cycle temperature trend",
         "initial_temp_c": f"an initial charge temperature of {v:.1f} °C",
         "t_avg_degC": f"a {v:.1f} °C reference pulse temperature",
         "age_chg_rate": f"a {v:.2f} C charge-rate history",
@@ -177,6 +191,16 @@ def _phrase(feature: str, v: float, ctx: dict) -> str:
 
 
 # --------------------------------------------------------------------------------------
+def _thermal_explanation(raw: int, nominal: int, reported: int) -> str:
+    """Spell out which figure was divided: the raw stressed output is capped at the nominal baseline."""
+    factor = f"{THERMAL_ACCELERATION:.2f}× thermal derating"
+    if raw > nominal:
+        working = f"{nominal:,}-cycle nominal baseline ÷ {factor}; raw stressed model output {raw:,} cycles"
+    else:
+        working = f"{raw:,}-cycle raw stressed model output ÷ {factor}; nominal baseline {nominal:,} cycles"
+    return f"Reported RUL {reported:,} cycles ({working})"
+
+
 def _limiting_rul_cell(cells: list[dict]) -> dict:
     """Cell that sets the pack RUL: lowest predicted RUL, ties broken by lowest SoH.
 
@@ -233,6 +257,17 @@ class Engine:
         with self._lock:
             soh = np.clip(self.soh_model.predict(x), 0.0, 100.0)
             rul = np.maximum(self.rul_model.predict(x), 0.0)
+        return soh, rul
+
+    def _predict_scenario(self, step: int, scenario: str, ambient_c: float,
+                          feats: list[dict]) -> tuple[np.ndarray, np.ndarray]:
+        """Reported SoH / RUL. Thermal stress may never look healthier than the same cell unstressed."""
+        soh, rul = self._predict(feats)
+        if scenario == "thermal_stress":
+            base_soh, base_rul = self._predict(self._features_for(step, "nominal", ambient_c))
+            soh = np.minimum(soh, base_soh)
+            # Divide the whole-cycle figure, so the sum shown on screen reconciles for every cell.
+            rul = np.rint(np.minimum(rul, base_rul)) / THERMAL_ACCELERATION
         return soh, rul
 
     def _shap(self, feat: dict) -> tuple[np.ndarray, float]:
@@ -307,10 +342,10 @@ class Engine:
         elif soh <= SOH_WARNING: warn.append(f"SoH {soh:.1f}%")
         if rul <= RUL_CRITICAL: crit.append(f"RUL {rul:.0f} cycles")
         elif rul <= RUL_WARNING: warn.append(f"RUL {rul:.0f} cycles")
-        if growth >= GROWTH_CRITICAL: crit.append(f"resistance {growth:+.0f}%")
-        elif growth >= GROWTH_WARNING: warn.append(f"resistance {growth:+.0f}%")
-        if abs(dev_mv) >= DEV_CRITICAL_MV: crit.append(f"voltage {dev_mv:+.0f} mV")
-        elif abs(dev_mv) >= DEV_WARNING_MV: warn.append(f"voltage {dev_mv:+.0f} mV")
+        if growth >= GROWTH_CRITICAL: crit.append(f"resistance {_signed(growth)}%")
+        elif growth >= GROWTH_WARNING: warn.append(f"resistance {_signed(growth)}%")
+        if abs(dev_mv) >= DEV_CRITICAL_MV: crit.append(f"voltage {_signed(dev_mv, 1)} mV vs pack median")
+        elif abs(dev_mv) >= DEV_WARNING_MV: warn.append(f"voltage {_signed(dev_mv, 1)} mV vs pack median")
         if temp >= TEMP_CRITICAL: crit.append(f"{temp:.0f} °C")
         elif temp >= TEMP_WARNING: warn.append(f"{temp:.0f} °C")
         if temp <= COLD_CRITICAL: crit.append(f"cold-soaked {temp:.0f} °C")
@@ -339,12 +374,12 @@ class Engine:
         }
 
     def _headline(self, cid: str, status: str, ind: dict, cell: dict, scenario: str) -> str:
+        if scenario == "cold_altitude":
+            return f"{cid} — cold-soak resistance rise ({_signed(cell['resistance_growth_pct'])}% vs fresh, temperature-induced)"
         if ind["resistance_growth"] == "High":
-            if scenario == "cold_altitude":
-                return f"{cid} — cold-soak resistance rise ({cell['resistance_growth_pct']:+.0f}% vs fresh, temperature-induced)"
-            return f"{cid} — internal resistance anomaly ({cell['resistance_growth_pct']:+.0f}% vs fresh)"
+            return f"{cid} — internal resistance anomaly ({_signed(cell['resistance_growth_pct'])}% vs fresh)"
         if ind["voltage_deviation"] == "High":
-            return f"{cid} — voltage sag anomaly ({cell['deviation_mv']:+.0f} mV vs pack median)"
+            return f"{cid} — voltage sag anomaly ({_signed(cell['deviation_mv'], 1)} mV vs pack median)"
         if ind["temperature_trend"] == "High":
             return f"{cid} — thermal excursion ({cell['temp_c']:.0f} °C)"
         if ind["capacity_fade"] == "High":
@@ -361,33 +396,69 @@ class Engine:
         negs = [r for r in rows if r["direction"] == "negative"]
         poss = [r for r in rows if r["direction"] == "positive"]
         ctx = {"growth_pct": cell["resistance_growth_pct"]}
-        parts = [f"{cid} is estimated at {cell['rul_cycles']:,} cycles of remaining life "
-                 f"(SoH {cell['soh_pct']:.1f}%) against a model baseline of {self.shap_base:,.0f} cycles."]
+
         def _join(items: list[str]) -> str:
             return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
-        if negs:
-            top = _join([_phrase(r["feature"], r["value"], ctx) for r in negs[:3]])
-            parts.append(f"The estimate is pulled down mainly by {top}"
-                         f" ({sum(r['shap_value'] for r in negs[:3]):+,.0f} cycles combined).")
-        if poss:
-            top = _join([_phrase(r["feature"], r["value"], ctx) for r in poss[:2]])
-            parts.append(f"It is partly supported by {top} ({sum(r['shap_value'] for r in poss[:2]):+,.0f} cycles combined).")
+        def _drivers(group: list[dict]) -> str:
+            text = _join([_phrase(r["feature"], r["value"], ctx) for r in group])
+            return f"{text} ({_signed(sum(r['shap_value'] for r in group))} cycles combined)"
+
+        parts = [f"{cid} is estimated at {cell['rul_cycles']:,} cycles of remaining life (SoH {cell['soh_pct']:.1f}%)."]
+        # TreeSHAP explains the model output, so "above / below baseline" is judged on that value.
+        above = pred > self.shap_base
+        lead, offset = (poss, negs) if above else (negs, poss)
+        subject = (f"Before thermal derating, the model output of {max(0.0, pred):,.0f} cycles"
+                   if scenario == "thermal_stress" else "The model output")
+        where = f"the {self.shap_base:,.0f}-cycle model baseline"
+        if lead:
+            move = "lifted above" if above else "pulled below"
+            parts.append(f"{subject} is {move} {where} mainly by {_drivers(lead[:3])}.")
+        else:
+            parts.append(f"{subject} is {'above' if above else 'below'} {where}.")
+        if offset:
+            parts.append(f"It is {'partially offset by' if above else 'partly supported by'} {_drivers(offset[:2])}.")
+
         if effect is not None:
-            parts.append({
-                "c12_anomaly": "The injected fault (+45% resistance, −0.18 V sag, +5 °C) moves this cell's RUL by "
-                               f"{effect['delta_rul']:+,.0f} cycles and SoH by {effect['delta_soh']:+.1f} pts versus its un-faulted trajectory.",
-                "thermal_stress": "Sustained 28 A, +14 °C duty accelerates resistance and voltage-drop growth, moving this cell's RUL by "
-                                  f"{effect['delta_rul']:+,.0f} cycles and SoH by {effect['delta_soh']:+.1f} pts.",
-                "cold_altitude": f"At {ambient_c:.0f} °C the +60% resistance moves this cell's RUL by {effect['delta_rul']:+,.0f} cycles and SoH by "
-                                 f"{effect['delta_soh']:+.1f} pts. The rise is temperature-induced and expected to recover once the pack is warmed, "
-                                 "so these health estimates are temperature-confounded.",
-            }.get(scenario, ""))
+            d_rul, d_soh = int(round(effect["delta_rul"])), _r(effect["delta_soh"], 1)
+            moves = f"RUL by {_signed(d_rul)} cycles and SoH by {_signed(d_soh, 1)} pts"
+            if scenario == "c12_anomaly":
+                parts.append("The injected fault (+45% resistance, −0.18 V sag, +5 °C) moves this cell's "
+                             f"{moves} versus its un-faulted trajectory.")
+            elif scenario == "thermal_stress":
+                life = (f"RUL falls from {effect['baseline_rul_cycles']:,} to {cell['rul_cycles']:,} cycles" if d_rul < 0
+                        else f"RUL stays at {cell['rul_cycles']:,} cycles")
+                health = f"SoH changes by {_signed(d_soh, 1)} pts" if d_soh else "SoH is unchanged"
+                working = _thermal_explanation(int(round(max(0.0, pred))), effect["baseline_rul_cycles"], cell["rul_cycles"])
+                parts.append(f"Sustained 28 A, +14 °C duty accelerates wear: {life} and {health}. {working}.")
+            elif scenario == "cold_altitude":
+                parts.append(f"At {ambient_c:.0f} °C the +60% resistance moves this cell's {moves} versus the {REFERENCE_TEMP_C:.0f} °C estimate. "
+                             "The rise is temperature-induced and expected to recover once the pack is warmed, "
+                             "so these health estimates are temperature-confounded.")
         if status == "healthy" and not negs:
             parts.append("No feature is materially shortening its life.")
-        return " ".join(p for p in parts if p)
+        return " ".join(parts)
 
     # ---------------------------------------------------------------- maintenance
+    def _cold_maintenance(self, tele: dict, sop: dict, warm: list[dict]) -> dict:
+        """Cold-soak impedance is reversible: condition the pack first, never condemn cells on cold data.
+
+        ``warm`` holds the same cells evaluated at reference temperature, so a cell that is worn out
+        regardless of temperature is still held back.
+        """
+        actions = [f"Warm the pack above {COLD_SERVICE_TEMP_C:.0f} °C (coldest cell now {tele['min_temp_c']:.0f} °C) and re-run the "
+                   "pulse-resistance check before servicing. The cold-induced impedance rise and power derating "
+                   f"({sop['sop_kw']:.1f} kW available) are temporary and reversible."]
+        worn = [c for c in warm if c["soh_pct"] <= SOH_CRITICAL or c["rul_cycles"] <= RUL_CRITICAL]
+        for c in worn:
+            actions.append(f"{c['cell_id']}: also at end-of-life in the {REFERENCE_TEMP_C:.0f} °C estimate "
+                           f"(SoH {c['soh_pct']:.1f}%, RUL {c['rul_cycles']:,} cycles). Keep it grounded and confirm with the warm check.")
+        limiting = _limiting_rul_cell(warm)
+        if limiting["rul_cycles"] > 0:
+            actions.append(f"Forecast at {REFERENCE_TEMP_C:.0f} °C: pack reaches the {self.eol_soh:.0f}% SoH end-of-life threshold "
+                           f"in about {limiting['rul_cycles']:,} cycles (weakest link {limiting['cell_id']}).")
+        return {"status": "Immediate service" if worn else "Thermal conditioning", "priority": "high", "actions": actions}
+
     def _maintenance(self, cells: list[dict], tele: dict, sop: dict, status: str, scenario: str, ambient_c: float) -> dict:
         crit = [c for c in cells if c["status"] == "critical"]
         warn = sorted([c for c in cells if c["status"] == "warning"], key=lambda c: c["rul_cycles"])
@@ -401,7 +472,7 @@ class Engine:
                                "Replace the cell group before the next sortie.")
             elif c["resistance_growth_pct"] >= GROWTH_CRITICAL:
                 actions.append(f"{c['cell_id']}: ground the aircraft. Resistance {c['resistance_mohm']:.1f} mΩ "
-                               f"({c['resistance_growth_pct']:+.0f}%) indicates an internal fault; run a pulse-resistance test and inspect for swelling or heat damage.")
+                               f"({_signed(c['resistance_growth_pct'])}%) indicates an internal fault; run a pulse-resistance test and inspect for swelling or heat damage.")
             else:
                 actions.append(f"{c['cell_id']}: critical ({'; '.join(c['reasons'])}). Remove from service and inspect.")
         for c in warn[:3]:
@@ -411,7 +482,7 @@ class Engine:
         if len(warn) > 3:
             actions.append(f"{len(warn) - 3} further cells show early warning; include them in the next inspection.")
         if tele["voltage_spread_mv"] >= SPREAD_WARNING_MV:
-            actions.append(f"Run a balance charge and re-check: cell voltage spread is {tele['voltage_spread_mv']:.0f} mV.")
+            actions.append(f"Run a balance charge and re-check: cell voltage spread is {tele['voltage_spread_mv']:.1f} mV.")
         if tele["max_temp_c"] >= TEMP_WARNING:
             actions.append(f"Cool the pack below 35 °C before launch (now {tele['max_temp_c']:.0f} °C); reduce sustained load and check airflow.")
         if tele["min_temp_c"] <= COLD_WARNING:
@@ -439,8 +510,12 @@ class Engine:
         energy_full_wh = sop["cap_pack_ah"] * N_SERIES * V_NOM_CELL * cap_factor
         usable_wh = energy_full_wh * max(0.0, soc_pct - SOC_RESERVE_PCT) / 100.0
         required_wh = p["avg_kw"] * p["minutes"] / 60.0 * 1000.0
-        energy_margin = (usable_wh - required_wh) / usable_wh * 100.0 if usable_wh > 0 else -100.0
-        power_margin = (sop["sop_kw"] - p["peak_kw"]) / sop["sop_kw"] * 100.0 if sop["sop_kw"] > 0 else -100.0
+        def _margin(available: float, demand: float) -> float:
+            # A surplus is a share of what is available; a deficit is a share of demand, so it stays within -100%.
+            return (available - demand) / (available if available >= demand else demand) * 100.0
+
+        energy_margin = _margin(usable_wh, required_wh)
+        power_margin = _margin(sop["sop_kw"], p["peak_kw"])
         margin = min(energy_margin, power_margin)
 
         crit = [c for c in cells if c["status"] == "critical"]
@@ -460,7 +535,7 @@ class Engine:
                 elif tele["min_temp_c"] <= COLD_WARNING:
                     limit_text = f"Pack temperature {tele['min_temp_c']:.0f} °C is below the {COLD_WARNING:.0f} °C launch limit"
                 else:
-                    limit_text = f"Cell voltage spread {tele['voltage_spread_mv']:.0f} mV exceeds {SPREAD_WARNING_MV:.0f} mV"
+                    limit_text = f"Cell voltage spread {tele['voltage_spread_mv']:.1f} mV exceeds {SPREAD_WARNING_MV:.0f} mV"
         if crit or tele["max_temp_c"] >= TEMP_CRITICAL or tele["voltage_spread_mv"] >= SPREAD_CRITICAL_MV:
             verdict = "NO-GO"
             if crit and tele["min_temp_c"] <= COLD_WARNING:
@@ -471,7 +546,7 @@ class Engine:
                 worst = min(crit, key=lambda c: c["soh_pct"])
                 limit_text = f"{worst['cell_id']} critical: {'; '.join(worst['reasons'])}"
             elif tele["voltage_spread_mv"] >= SPREAD_CRITICAL_MV:
-                limit_text = f"Cell voltage spread {tele['voltage_spread_mv']:.0f} mV exceeds {SPREAD_CRITICAL_MV:.0f} mV"
+                limit_text = f"Cell voltage spread {tele['voltage_spread_mv']:.1f} mV exceeds {SPREAD_CRITICAL_MV:.0f} mV"
             else:
                 limit_text = f"Pack temperature {tele['max_temp_c']:.0f} °C exceeds the {TEMP_CRITICAL:.0f} °C limit"
 
@@ -482,7 +557,7 @@ class Engine:
         }[verdict]
         return {
             "verdict": verdict,
-            "safe_margin_pct": _r(max(-100.0, min(100.0, margin)), 1),
+            "safe_margin_pct": _r(margin, 1),
             "limiting_factor": limit_text,
             "summary": summary,
             "profile": profile,
@@ -499,7 +574,7 @@ class Engine:
         ambient = self._scenario_ambient(scenario, ambient_temp_c)
         current = float(scen["current_a"])
         feats = self._features_for(step, scenario, ambient)
-        soh, rul = self._predict(feats)
+        soh, rul = self._predict_scenario(step, scenario, ambient, feats)
         view = self._physical_view(feats, current, soc_pct)
         sop = self._sop(view, soh, feats, soc_pct)
 
@@ -508,6 +583,8 @@ class Engine:
             f = feats[i]
             status, reasons = self._cell_status(float(soh[i]), float(rul[i]), f["resistance_growth_pct"],
                                                 float(view["deviation_mv"][i]), float(view["temp"][i]))
+            if scenario == "cold_altitude":
+                reasons = [x.replace("at end-of-life", "(cold-derated)") for x in reasons]
             cells.append({
                 "cell_id": c["cell_id"], "source_cell": c["source_cell"],
                 "soh_pct": _r(soh[i], 1), "rul_cycles": int(round(float(rul[i]))),
@@ -563,12 +640,23 @@ class Engine:
         # The C12 anomaly perturbs only C12; the other scenarios perturb every cell.
         effect = None
         if scenario != "nominal" and not (scenario == "c12_anomaly" and sel_id != "C12"):
-            b_feats = self._features_for(step, "nominal", ambient)
+            # Cold effects are quoted against the warm estimate, matching the maintenance forecast.
+            b_feats = self._features_for(step, "nominal", REFERENCE_TEMP_C if scenario == "cold_altitude" else ambient)
             b_soh, b_rul = self._predict([b_feats[si]])
             effect = {"baseline_soh_pct": _r(b_soh[0], 1), "baseline_rul_cycles": int(round(float(b_rul[0]))),
                       "delta_soh": float(soh[si] - b_soh[0]), "delta_rul": float(rul[si] - b_rul[0])}
 
         indicators = self._indicators(sel, feats[si], ambient)
+        status_note = None
+        if (sel["status"] != "healthy" and all(v == "Low" for v in indicators.values())
+                and all(x.startswith("RUL") for x in sel["reasons"])):
+            status_note = "Triggered by RUL forecast" + (" (pre-threshold)" if sel["status"] == "warning" else "")
+        rul_adjustment = None
+        if scenario == "thermal_stress":
+            raw, nominal = int(round(max(0.0, shap_pred))), effect["baseline_rul_cycles"]
+            rul_adjustment = {"model_cycles": raw, "nominal_cycles": nominal, "reported_cycles": sel["rul_cycles"],
+                              "acceleration": THERMAL_ACCELERATION,
+                              "explanation": _thermal_explanation(raw, nominal, sel["rul_cycles"])}
         severity = {"healthy": "normal", "warning": "warning", "critical": "critical"}[sel["status"]]
         diagnostics = {
             "headline": self._headline(sel_id, sel["status"], indicators, sel, scenario),
@@ -580,13 +668,21 @@ class Engine:
             "shap_features": rows,
             "plain_english_summary": self._summary(sel_id, sel["status"], sel, rows, scenario, effect, ambient, shap_pred),
             "selected_cell": sel_id,
+            "status_note": status_note,
+            "rul_adjustment": rul_adjustment,
             "other_features_shap": _r(sv[other].sum(), 1),
             "other_features_count": int(len(other)),
             "scenario_effect": None if effect is None else {
                 **effect, "delta_soh": _r(effect["delta_soh"], 1), "delta_rul": int(round(effect["delta_rul"]))},
         }
 
-        maintenance = self._maintenance(cells, tele, sop, system, scenario, ambient)
+        if scenario == "cold_altitude":
+            w_soh, w_rul = self._predict(self._features_for(step, "nominal", REFERENCE_TEMP_C))
+            warm = [{"cell_id": cid, "soh_pct": _r(w_soh[i], 1), "rul_cycles": int(round(float(w_rul[i])))}
+                    for i, cid in enumerate(self.cell_ids)]
+            maintenance = self._cold_maintenance(tele, sop, warm)
+        else:
+            maintenance = self._maintenance(cells, tele, sop, system, scenario, ambient)
         mission = self._mission(mission_profile, cells, tele, sop, soc_pct, soh, ambient)
         mission["profiles"] = [
             {k: v for k, v in self._mission(pid, cells, tele, sop, soc_pct, soh, ambient).items()
@@ -623,12 +719,9 @@ class Engine:
         scen = SCENARIOS[scenario]
         ambient = self._scenario_ambient(scenario, REFERENCE_TEMP_C)
         feats = [self._features_for(s, scenario, ambient) for s in range(len(self.traj))]
-        flat = [f for step in feats for f in step]
-        soh_all, rul_all = self._predict(flat)
         out = []
         for s, step_feats in enumerate(feats):
-            soh = soh_all[s * N_SERIES:(s + 1) * N_SERIES]
-            rul = rul_all[s * N_SERIES:(s + 1) * N_SERIES]
+            soh, rul = self._predict_scenario(s, scenario, ambient, step_feats)
             view = self._physical_view(step_feats, float(scen["current_a"]), 75.0)
             out.append({
                 "step": s, "pack_cycle": self.traj[s]["pack_cycle"],
