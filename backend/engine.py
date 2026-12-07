@@ -177,6 +177,14 @@ def _phrase(feature: str, v: float, ctx: dict) -> str:
 
 
 # --------------------------------------------------------------------------------------
+def _limiting_rul_cell(cells: list[dict]) -> dict:
+    """Cell that sets the pack RUL: lowest predicted RUL, ties broken by lowest SoH.
+
+    This can differ from the weakest-SoH cell, so RUL text must use this one.
+    """
+    return min(cells, key=lambda c: (c["rul_cycles"], c["soh_pct"]))
+
+
 class Engine:
     def __init__(self, artifact_dir: Path = ARTIFACT_DIR):
         self.dir = Path(artifact_dir)
@@ -383,8 +391,8 @@ class Engine:
     def _maintenance(self, cells: list[dict], tele: dict, sop: dict, status: str, scenario: str, ambient_c: float) -> dict:
         crit = [c for c in cells if c["status"] == "critical"]
         warn = sorted([c for c in cells if c["status"] == "warning"], key=lambda c: c["rul_cycles"])
-        weakest = min(cells, key=lambda c: c["soh_pct"])
-        min_rul = min(c["rul_cycles"] for c in cells)
+        limiting = _limiting_rul_cell(cells)
+        min_rul = limiting["rul_cycles"]
         actions: list[str] = []
 
         for c in crit:
@@ -411,7 +419,7 @@ class Engine:
                            f"derated to {sop['sop_kw']:.1f} kW). The resistance rise is temperature-induced and should recover.")
         if min_rul > 0:
             actions.append(f"Forecast: pack reaches the {self.eol_soh:.0f}% SoH end-of-life threshold in about {min_rul:,} cycles "
-                           f"(weakest link {weakest['cell_id']}).")
+                           f"(weakest link {limiting['cell_id']}).")
         if status == "SAFE":
             actions.insert(0, "No corrective action required. Continue routine health logging.")
             actions.append("Next scheduled inspection: 50 cycles.")
@@ -535,8 +543,9 @@ class Engine:
             system = "SAFE"
 
         pack_soh = float(np.mean(soh))
+        limiting = _limiting_rul_cell(cells)
         kpis = {"soc_pct": _r(soc_pct, 1), "soh_pct": _r(pack_soh, 1), "sop_kw": _r(sop["sop_kw"], 2),
-                "rul_cycles": int(min(c["rul_cycles"] for c in cells))}
+                "rul_cycles": limiting["rul_cycles"]}
 
         # ---- diagnostics for the selected cell (real TreeSHAP over the RUL model)
         sel_id = selected_cell if selected_cell in self.cell_ids else weakest["cell_id"]
@@ -603,6 +612,7 @@ class Engine:
                 "derate_temperature": _r(sop["d_temp"], 2), "derate_resistance": _r(sop["d_res"], 2),
                 "pack_capacity_ah": _r(sop["cap_pack_ah"], 1), "pack_resistance_mohm": _r(sop["r_pack_mohm"], 2),
                 "weakest_soh_pct": weakest["soh_pct"], "pack_soh_mean_pct": _r(pack_soh, 1),
+                "limiting_rul_cell": limiting["cell_id"],
             },
         }
 

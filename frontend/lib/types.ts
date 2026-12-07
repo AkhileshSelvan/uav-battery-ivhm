@@ -128,6 +128,8 @@ export interface Physics {
   pack_resistance_mohm: number;
   weakest_soh_pct: number;
   pack_soh_mean_pct: number;
+  /** Cell with the lowest predicted RUL; it sets the pack RUL. */
+  limiting_rul_cell: string;
 }
 
 export interface EvaluateResponse {

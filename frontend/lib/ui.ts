@@ -36,6 +36,33 @@ export const fmt = (n: number, d = 0) =>
 
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");
 
-export function truncate(text: string, max: number) {
-  return text.length > max ? `${text.slice(0, max - 1)}…` : text;
-}
+/** Short chart-axis names for the 25 model features. Tooltips and the print report keep the full labels. */
+const FEATURE_SHORT_LABELS: Record<string, string> = {
+  cycle: "Cycle Count",
+  age_days: "Operating Time",
+  voltage_v: "Charge End OCV",
+  temp_c: "Charge End Temp",
+  r_ref_10ms_mOhm: "10ms Pulse R",
+  r_ref_1s_mOhm: "1s Pulse R",
+  t_avg_degC: "Pulse Ref Temp",
+  resistance_growth_pct: "1s R Growth",
+  age_chg_rate: "Charge C-Rate",
+  age_dischg_rate: "Discharge C-Rate",
+  profile_cycling: "Dynamic Profile",
+  r0_mohm: "Init 1s Pulse R",
+  initial_voltage_v: "Init Charge OCV",
+  voltage_delta_v: "ΔOCV Charge",
+  initial_temp_c: "Init Charge Temp",
+  resistance_ratio: "1s R Ratio",
+  resistance_delta_mohm: "ΔR 1s Pulse",
+  resistance_slope_50: "1s R Slope",
+  discharge_voltage_drop_v: "Discharge V Drop",
+  discharge_drop_delta_v: "ΔV Discharge Drop",
+  discharge_drop_slope_50: "V Drop Slope",
+  temperature_delta_c: "ΔT Charge",
+  temperature_slope_50: "Charge Temp Slope",
+  cumulative_rate_cycles: "C-Rate Load",
+  cumulative_thermal_stress: "Temp×C-Rate Load",
+};
+
+export const featureLabel = (feature: string, fallback: string) => FEATURE_SHORT_LABELS[feature] ?? fallback;

@@ -53,7 +53,7 @@ export function CellGrid({
                 <span className="text-[13px] font-semibold text-ink">{c.cell_id}</span>
                 {c.cell_id === weakest ? (
                   <span className="rounded-[4px] border border-line bg-surface px-1.5 text-[9.5px] font-semibold uppercase tracking-[0.06em] text-ink-2">
-                    Weakest
+                    Weakest SoH
                   </span>
                 ) : null}
               </div>

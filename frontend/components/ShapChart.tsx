@@ -2,12 +2,11 @@
 
 import { Bar, BarChart, CartesianGrid, Cell as BarCell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { ShapFeature } from "@/lib/types";
-import { fmt, truncate } from "@/lib/ui";
+import { featureLabel, fmt } from "@/lib/ui";
 
 const CORAL = "#D9695F";
 const SAGE = "#6B9B76";
 
-const shortLabel = (label: string) => truncate(label.replace(/\s*\([^)]*\)\s*$/, ""), 30);
 const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${fmt(Math.abs(v), 0)}`;
 
 interface Row extends ShapFeature {
@@ -29,12 +28,12 @@ function ShapTooltip({ active, payload }: { active?: boolean; payload?: { payloa
 }
 
 export function ShapChart({ features }: { features: ShapFeature[] }) {
-  const rows: Row[] = features.map((f) => ({ ...f, short: shortLabel(f.label) }));
+  const rows: Row[] = features.map((f) => ({ ...f, short: featureLabel(f.feature, f.label) }));
   const peak = Math.max(1, ...rows.map((r) => Math.abs(r.shap_value)));
   const bound = Math.ceil((peak * 1.15) / 50) * 50;
   const height = rows.length * 29 + 34;
 
-  // Category tick: truncated feature label followed by its signed SHAP value.
+  // Category tick: short feature label followed by its signed SHAP value.
   const Tick = ({ x, y, index }: { x?: number; y?: number; index?: number }) => {
     const r = rows[index ?? 0];
     if (!r || x === undefined || y === undefined) return null;
@@ -61,7 +60,7 @@ export function ShapChart({ features }: { features: ShapFeature[] }) {
             axisLine={{ stroke: "#EAEAEA" }}
             tickLine={false}
           />
-          <YAxis type="category" dataKey="short" width={252} tick={<Tick />} axisLine={false} tickLine={false} interval={0} />
+          <YAxis type="category" dataKey="short" width={172} tick={<Tick />} axisLine={false} tickLine={false} interval={0} />
           <ReferenceLine x={0} stroke="#111111" strokeWidth={1} />
           <Tooltip content={<ShapTooltip />} cursor={{ fill: "#F7F6F3" }} />
           <Bar dataKey="shap_value" radius={2} maxBarSize={16} animationDuration={450}>

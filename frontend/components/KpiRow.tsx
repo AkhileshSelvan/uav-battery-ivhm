@@ -1,12 +1,9 @@
-import { BatteryMedium, Gauge, Hourglass, HeartPulse } from "lucide-react";
-import type { ReactNode } from "react";
 import type { EvaluateResponse } from "@/lib/types";
 import { fmt, TONE_CLASSES, cx, type Tone } from "@/lib/ui";
 import { Card, Meter } from "./primitives";
 
 function Kpi({
   label,
-  icon,
   value,
   unit,
   tone,
@@ -15,7 +12,6 @@ function Kpi({
   caption,
 }: {
   label: string;
-  icon: ReactNode;
   value: string;
   unit: string;
   tone: Tone;
@@ -25,10 +21,7 @@ function Kpi({
 }) {
   return (
     <Card className="animate-rise px-4 py-3.5">
-      <div className="flex items-center justify-between">
-        <span className="eyebrow">{label}</span>
-        <span className="text-ink-faint">{icon}</span>
-      </div>
+      <div className="eyebrow">{label}</div>
       <div className="mt-1.5 flex items-baseline gap-1.5">
         <span className={cx("num text-[34px] font-semibold leading-none tracking-tight", TONE_CLASSES[tone].fg)}>{value}</span>
         <span className="text-sm text-ink-mute">{unit}</span>
@@ -68,7 +61,6 @@ export function KpiRow({ data }: { data: EvaluateResponse | null }) {
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
       <Kpi
         label="State of Charge"
-        icon={<BatteryMedium size={18} aria-hidden />}
         value={fmt(kpis.soc_pct, 0)}
         unit="%"
         tone={socTone}
@@ -78,17 +70,15 @@ export function KpiRow({ data }: { data: EvaluateResponse | null }) {
       />
       <Kpi
         label="State of Health"
-        icon={<HeartPulse size={18} aria-hidden />}
         value={fmt(kpis.soh_pct, 1)}
         unit="%"
         tone={sohTone}
         meter={kpis.soh_pct}
         tick={80}
-        caption={`Weakest ${telemetry.weakest_cell} at ${fmt(physics.weakest_soh_pct, 1)}% · EOL 80%`}
+        caption={`Weakest SoH ${telemetry.weakest_cell} at ${fmt(physics.weakest_soh_pct, 1)}% · EOL 80%`}
       />
       <Kpi
         label="State of Power"
-        icon={<Gauge size={18} aria-hidden />}
         value={fmt(kpis.sop_kw, 2)}
         unit="kW"
         tone={sopTone}
@@ -97,12 +87,11 @@ export function KpiRow({ data }: { data: EvaluateResponse | null }) {
       />
       <Kpi
         label="Remaining Useful Life"
-        icon={<Hourglass size={18} aria-hidden />}
         value={fmt(kpis.rul_cycles)}
         unit="cycles"
         tone={rulTone}
         meter={Math.min(100, (kpis.rul_cycles / 1000) * 100)}
-        caption={`Weakest-link pack life to 80% SoH · ${telemetry.weakest_cell}`}
+        caption={`Weakest-link pack life to 80% SoH · ${physics.limiting_rul_cell}`}
       />
     </div>
   );

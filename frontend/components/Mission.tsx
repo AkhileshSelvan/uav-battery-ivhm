@@ -39,7 +39,7 @@ export function Mission({
         }
       />
       <div className="flex flex-1 flex-col gap-3.5 p-4">
-        <div role="group" aria-label="Mission profile" className="flex flex-wrap gap-1.5">
+        <div role="group" aria-label="Mission profile" className="flex w-fit flex-wrap rounded-[8px] border border-line bg-surface p-0.5">
           {PROFILES.map((p) => {
             const summary = data?.profiles.find((x) => x.profile === p.id);
             return (
@@ -49,8 +49,8 @@ export function Mission({
                 onClick={() => onProfile(p.id)}
                 aria-pressed={profile === p.id}
                 className={cx(
-                  "flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors",
-                  profile === p.id ? "border-ink bg-ink text-white" : "border-line bg-surface text-ink-2 hover:bg-canvas",
+                  "flex items-center gap-2 rounded-md px-3.5 py-1.5 text-[13px] font-medium transition-colors",
+                  profile === p.id ? "bg-ink text-white" : "text-ink-mute hover:bg-canvas hover:text-ink",
                 )}
                 title={summary ? `${summary.verdict} · ${summary.duration_min} min, ${summary.avg_kw} kW avg / ${summary.peak_kw} kW peak` : undefined}
               >

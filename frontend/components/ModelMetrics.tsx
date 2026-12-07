@@ -16,7 +16,7 @@ import {
   YAxis,
 } from "recharts";
 import type { HistoryPoint, Metric, ModelReport } from "@/lib/types";
-import { cx, fmt, truncate } from "@/lib/ui";
+import { cx, featureLabel, fmt } from "@/lib/ui";
 import { Badge, Card, CardHeader } from "./primitives";
 
 const INK = "#111111";
@@ -36,13 +36,22 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
   );
 }
 
+// Plain SVG text: the default Recharts tick word-wraps labels that contain spaces.
+function FeatureTick({ x, y, payload }: { x: number | string; y: number | string; payload: { value: string } }) {
+  return (
+    <text x={x} y={y} dy={4} textAnchor="end" fontSize={11.5} fill="#2F3437">
+      {payload.value}
+    </text>
+  );
+}
+
 function GlobalShap({ report }: { report: ModelReport }) {
   const [target, setTarget] = useState<"rul_cycles" | "soh_pct">("rul_cycles");
   const rows = useMemo(
     () =>
       report.global_shap_by_target[target].slice(0, 12).map((r) => ({
         ...r,
-        short: truncate(r.label.replace(/\s*\([^)]*\)\s*$/, ""), 34),
+        short: featureLabel(r.feature, r.label),
       })),
     [report, target],
   );
@@ -76,7 +85,7 @@ function GlobalShap({ report }: { report: ModelReport }) {
           <BarChart data={rows} layout="vertical" margin={{ top: 4, right: 24, bottom: 4, left: 4 }} barCategoryGap={6}>
             <CartesianGrid horizontal={false} stroke="#EAEAEA" />
             <XAxis type="number" tick={AXIS} axisLine={{ stroke: "#EAEAEA" }} tickLine={false} tickFormatter={(v: number) => fmt(v, v < 10 ? 1 : 0)} />
-            <YAxis type="category" dataKey="short" width={230} tick={{ fontSize: 11.5, fill: "#2F3437" }} axisLine={false} tickLine={false} interval={0} />
+            <YAxis type="category" dataKey="short" width={136} tick={FeatureTick} axisLine={false} tickLine={false} interval={0} />
             <Tooltip
               cursor={{ fill: "#F7F6F3" }}
               contentStyle={TOOLTIP_STYLE}

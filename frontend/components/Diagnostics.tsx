@@ -19,7 +19,7 @@ export function Diagnostics({ diag, rul }: { diag: Diag | null; rul: number | nu
   if (!diag) {
     return (
       <Card className="h-full">
-        <CardHeader title="Fault & AI diagnostics" />
+        <CardHeader title="Cell diagnostics & SHAP attribution" />
         <div className="m-4 h-[360px] animate-pulseDot rounded-[8px] bg-canvas" aria-hidden />
       </Card>
     );
@@ -28,7 +28,7 @@ export function Diagnostics({ diag, rul }: { diag: Diag | null; rul: number | nu
   return (
     <Card className="flex h-full flex-col">
       <CardHeader
-        title="Fault & AI diagnostics"
+        title="Cell diagnostics & SHAP attribution"
         right={
           <Badge tone={tone}>
             {diag.severity === "normal" ? <CircleCheck size={13} aria-hidden /> : <CircleAlert size={13} aria-hidden />}

@@ -63,7 +63,7 @@ export function ControlBar({
         />
       </div>
 
-      <div role="group" aria-label="Scenario" className="flex flex-wrap gap-1.5">
+      <div role="group" aria-label="Scenario" className="flex flex-wrap rounded-[8px] border border-line bg-surface p-0.5">
         {SCENARIOS.map((s) => (
           <button
             key={s.id}
@@ -72,10 +72,8 @@ export function ControlBar({
             onClick={() => onScenario(s.id)}
             aria-pressed={scenario === s.id}
             className={cx(
-              "rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors",
-              scenario === s.id
-                ? "border-ink bg-ink text-white"
-                : "border-line bg-surface text-ink-2 hover:border-ink-faint hover:bg-canvas",
+              "rounded-md px-3.5 py-1.5 text-[13px] font-medium transition-colors",
+              scenario === s.id ? "bg-ink text-white" : "text-ink-mute hover:bg-canvas hover:text-ink",
             )}
           >
             {s.label}

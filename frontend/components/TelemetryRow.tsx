@@ -1,16 +1,11 @@
-import { Activity, CircuitBoard, Cable, Plug, ThermometerSnowflake, ThermometerSun, Zap, Crosshair } from "lucide-react";
-import type { ReactNode } from "react";
 import type { EvaluateResponse } from "@/lib/types";
 import { cellTone, fmt, TONE_CLASSES, cx, type Tone } from "@/lib/ui";
 import { Dot } from "./primitives";
 
-function Tile({ label, icon, value, unit, tone = "neutral" }: { label: string; icon: ReactNode; value: string; unit?: string; tone?: Tone }) {
+function Tile({ label, value, unit, tone = "neutral" }: { label: string; value: string; unit?: string; tone?: Tone }) {
   return (
     <div className="card animate-rise px-3.5 py-3">
-      <div className="flex items-center justify-between text-ink-faint">
-        <span className="eyebrow !text-[10.5px]">{label}</span>
-        {icon}
-      </div>
+      <div className="eyebrow !text-[10.5px]">{label}</div>
       <div className="mt-1.5 flex items-center gap-1.5">
         {tone !== "neutral" ? <Dot tone={tone} /> : null}
         <span className={cx("num text-xl font-semibold leading-6", tone === "neutral" ? "text-ink" : TONE_CLASSES[tone].fg)}>{value}</span>
@@ -39,16 +34,15 @@ export function TelemetryRow({ data }: { data: EvaluateResponse | null }) {
 
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8">
-      <Tile label="Pack voltage" icon={<Zap size={15} aria-hidden />} value={fmt(t.pack_voltage_v, 1)} unit="V" />
-      <Tile label="Current" icon={<Activity size={15} aria-hidden />} value={fmt(t.current_a, 1)} unit="A" tone={current} />
-      <Tile label="Power" icon={<Plug size={15} aria-hidden />} value={fmt(t.power_kw, 2)} unit="kW" />
-      <Tile label="Max temp" icon={<ThermometerSun size={15} aria-hidden />} value={fmt(t.max_temp_c, 1)} unit="°C" tone={maxT} />
-      <Tile label="Min temp" icon={<ThermometerSnowflake size={15} aria-hidden />} value={fmt(t.min_temp_c, 1)} unit="°C" tone={minT} />
-      <Tile label="Voltage spread" icon={<Cable size={15} aria-hidden />} value={fmt(t.voltage_spread_mv, 1)} unit="mV" tone={spread} />
-      <Tile label="Cell count" icon={<CircuitBoard size={15} aria-hidden />} value={`${t.cell_count}`} unit="S" />
+      <Tile label="Pack voltage" value={fmt(t.pack_voltage_v, 1)} unit="V" />
+      <Tile label="Current" value={fmt(t.current_a, 1)} unit="A" tone={current} />
+      <Tile label="Power" value={fmt(t.power_kw, 2)} unit="kW" />
+      <Tile label="Max temp" value={fmt(t.max_temp_c, 1)} unit="°C" tone={maxT} />
+      <Tile label="Min temp" value={fmt(t.min_temp_c, 1)} unit="°C" tone={minT} />
+      <Tile label="Voltage spread" value={fmt(t.voltage_spread_mv, 1)} unit="mV" tone={spread} />
+      <Tile label="Cell count" value={`${t.cell_count}`} unit="S" />
       <Tile
-        label="Weakest cell"
-        icon={<Crosshair size={15} aria-hidden />}
+        label="Weakest SoH"
         value={t.weakest_cell}
         unit={weakest ? `${fmt(weakest.soh_pct, 1)}%` : undefined}
         tone={weakest ? cellTone(weakest.status) : "neutral"}
