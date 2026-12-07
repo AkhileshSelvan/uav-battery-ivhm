@@ -3,8 +3,8 @@ import { SCENARIOS, fmt } from "@/lib/ui";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-5 break-inside-avoid">
-      <h2 className="mb-1.5 border-b border-black pb-1 text-[11px] font-semibold uppercase tracking-[0.08em]">{title}</h2>
+    <section className="mt-2.5 break-inside-avoid">
+      <h2 className="mb-1 border-b border-black pb-0.5 text-[11px] font-semibold uppercase tracking-[0.08em]">{title}</h2>
       {children}
     </section>
   );
@@ -18,7 +18,7 @@ export function InspectionReport({ data, generatedAt }: { data: EvaluateResponse
   const m = data.mission_readiness;
   const t = data.telemetry;
   return (
-    <article className="hidden text-[11px] leading-snug text-black print:block">
+    <article className="hidden text-[11px] leading-snug text-black print:block [&_table]:leading-tight">
       <header className="flex items-end justify-between border-b-2 border-black pb-2">
         <div>
           <h1 className="text-lg font-semibold tracking-wide">UAV BATTERY IVHM · INSPECTION REPORT</h1>
@@ -60,14 +60,14 @@ export function InspectionReport({ data, generatedAt }: { data: EvaluateResponse
           <thead>
             <tr className="border-b border-black">
               {["Cell", "Source cell", "SoH %", "RUL cycles", "Voltage V", "Temp °C", "Resistance mΩ", "Status"].map((h) => (
-                <th key={h} className="py-0.5 pr-2 font-semibold">{h}</th>
+                <th key={h} className="py-px pr-2 font-semibold">{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {data.cells.map((c) => (
               <tr key={c.cell_id} className="border-b border-neutral-300">
-                <td className="py-0.5 pr-2 font-semibold">{c.cell_id}</td>
+                <td className="py-px pr-2 font-semibold">{c.cell_id}</td>
                 <td className="pr-2">{c.source_cell}</td>
                 <td className="pr-2">{fmt(c.soh_pct, 1)}</td>
                 <td className="pr-2">{fmt(c.rul_cycles)}</td>
@@ -94,7 +94,7 @@ export function InspectionReport({ data, generatedAt }: { data: EvaluateResponse
         <table className="mt-1.5 w-full border-collapse text-left">
           <thead>
             <tr className="border-b border-black">
-              <th className="py-0.5 font-semibold">TreeSHAP feature (RUL)</th>
+              <th className="py-px font-semibold">TreeSHAP feature (RUL)</th>
               <th className="font-semibold">Value</th>
               <th className="font-semibold">Contribution (cycles)</th>
             </tr>
@@ -102,7 +102,7 @@ export function InspectionReport({ data, generatedAt }: { data: EvaluateResponse
           <tbody>
             {d.shap_features.map((f) => (
               <tr key={f.feature} className="border-b border-neutral-300">
-                <td className="py-0.5">{f.label}</td>
+                <td className="py-px">{f.label}</td>
                 <td>{fmt(f.value, 3)}</td>
                 <td>{f.shap_value > 0 ? "+" : ""}{fmt(f.shap_value, 1)}</td>
               </tr>
@@ -129,7 +129,7 @@ export function InspectionReport({ data, generatedAt }: { data: EvaluateResponse
         </p>
       </Section>
 
-      <footer className="mt-6 border-t border-black pt-1.5 text-[10px]">
+      <footer className="mt-2.5 break-inside-avoid border-t border-black pt-1 text-[10px]">
         Model-estimated health values. Verify against measured pulse-resistance and capacity checks before any airworthiness decision.
       </footer>
     </article>
